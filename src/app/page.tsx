@@ -1,10 +1,12 @@
 import Link from "next/link";
+import HeroVideo from "@/components/HeroVideo";
 import { services } from "@/lib/content";
 import { Sun, House, Heart } from "lucide-react";
 export default function Home() {
   return (
     <>
-      <section className="hero">
+      <section className="hero hero-with-video">
+        <HeroVideo />
         <div className="hero-copy">
           <p className="eyebrow">COUNTRY AIR. COMFORTABLE CARE.</p>
           <h1>
@@ -27,16 +29,6 @@ export default function Home() {
           <div className="hero-note">
             <Paw /> For dogs, cats, and the people who love them.
           </div>
-        </div>
-        <div className="hero-image">
-          <img
-            src="/images/Gallery/cute3dogs.jpeg"
-            alt="Three dogs looking up together in the outdoor yard"
-            fetchPriority="high"
-          />
-          <span className="photo-caption">
-            A little glimpse of life at the Hideaway
-          </span>
         </div>
       </section>
       <div className="qualities">

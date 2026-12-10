@@ -67,11 +67,15 @@ await page
 await page.waitForURL(base + "/contact");
 assert.equal(await page.locator(".mobile-nav").getAttribute("open"), null);
 await page.goto(base + "/request-a-stay");
+await page.locator("[name=name]").fill("Synthetic Visitor");
+await page.locator("[name=email]").fill("synthetic@example.test");
+await page.locator("[name=phone]").fill("5555550100");
+await page.getByRole("button", { name: "Continue", exact: true }).click();
+await page.locator("[name=petName0]").fill("Synthetic Pet");
+await page.locator("[name=breed0]").fill("Mix");
+await page.locator("[name=age0]").fill("2");
 await page.getByRole("button", { name: "Add another pet" }).click();
-assert.equal(
-  await page.getByRole("heading", { name: "Pet 2", exact: true }).count(),
-  1,
-);
+assert.equal(await page.locator("[name=petName1]").count(), 1);
 await page.getByRole("button", { name: "Remove pet 2" }).click();
 const result = await page.evaluate(async () => {
   const r = await fetch("/api/requests", {

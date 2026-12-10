@@ -1,3 +1,4 @@
+import { fillStayWizard } from "../tests/helpers/wizard";
 // Local integration evidence only: real app + embedded PostgreSQL; mocked Supabase Auth/Storage/HTTP facade.
 import { fixture } from "../tests/helpers/supabase-fixture";
 import { chromium } from "@playwright/test";
@@ -12,7 +13,7 @@ async function main() {
     "node",
     [
       "node_modules/next/dist/bin/next",
-      "dev",
+      process.env.WORKSPACE_TEST_PRODUCTION === "1" ? "start" : "dev",
       "--hostname",
       "127.0.0.1",
       "--port",
@@ -57,38 +58,10 @@ async function main() {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(base + "/request-a-stay");
-    for (const [k, v] of Object.entries({
-      name: synthetic.name,
-      email: synthetic.email,
-      phone: synthetic.phone,
-      petName0: "Synthetic Maple",
-      breed0: "Mix",
-      age0: "4",
-      arrival: "2030-06-10",
-      departure: "2030-06-12",
-      emergencyName: synthetic.emergencyName,
-      emergencyPhone: synthetic.emergencyPhone,
-      vet: synthetic.vet,
-    }))
-      await page.locator(`[name="${k}"]`).fill(v);
-    await page.getByRole("button", { name: "Add another pet" }).click();
-    for (const [k, v] of Object.entries({
-      petName1: "Synthetic Fern",
-      breed1: "Mix",
-      age1: "2",
-    }))
-      await page.locator(`[name="${k}"]`).fill(v);
-    await page.locator('[name="policy"]').check();
     const pdf = Buffer.from(
       "%PDF-1.4\nSynthetic vaccination fixture only\n%%EOF",
     );
-    await page
-      .locator('[name="document"]')
-      .setInputFiles({
-        name: "synthetic.pdf",
-        mimeType: "application/pdf",
-        buffer: pdf,
-      });
+    await fillStayWizard(page, pdf);
     await page.getByRole("button", { name: "Submit Stay Request" }).click();
     await page.getByRole("heading", { name: "Request received." }).waitFor();
     console.log("Synthetic intake persisted");

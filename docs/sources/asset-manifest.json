@@ -1308,5 +1308,17 @@
     "bytes": 160803,
     "visual_review": "Inspected 2026-12-10; selected for homepage and gallery",
     "review_status": "User requested website placement; owner reuse-rights review remains on launch checklist"
+  },
+  {
+    "source_url": null,
+    "local_path": "public/images/Gallery/puppy.mp4",
+    "source_note": "User-supplied puppy.mp4; requested as homepage hero background. Original source and reuse rights not supplied. Not presented as evidence of the facility.",
+    "added_at": "2026-12-10",
+    "width": 1920,
+    "height": 1080,
+    "duration_seconds": 15.018333,
+    "bytes": 10347721,
+    "visual_review": "Inspected a decoded frame at 3 seconds: puppies playing outdoors.",
+    "review_status": "Requested by user for local preview; original media provenance pending."
   }
 ]

@@ -2,6 +2,14 @@
 
 Updated December 10, 2026 (America/New_York). Milestone: staff customer/pet/request/document workspace and hardened intake. **Implementation and local/mock acceptance completed; hosted Supabase acceptance blocked on credentials.** No public deployment, DNS/legacy-site change, live message or campaign enrollment.
 
+## December 10 guided forms and video hero
+
+Stay and grooming intake now use one animated card at a time, with progress, Back navigation, a final editable summary, and state retained between steps. Each pet gets its own step. Cat requests exclude private suites; cat-only stays skip dog extras; grooming selections reveal size/coat details; records can be deferred or uploaded. Published holiday window rules remain enforced. The final payload uses the existing schema/API, consent is separate and unchecked by default, and retry keys/files are retained. No booking confirmation or backend connection was added.
+
+User-supplied `public/images/Gallery/puppy.mp4` (1920×1080, ~15 seconds, ~9.9 MB) now fills the homepage hero behind a readable gradient. It is muted, looping and inline, with an explicit play/pause control. Reduced-motion/data-saving visitors receive the still-photo fallback without an automatic video request. Video provenance is recorded in the asset manifest; it is not evidence of facility appearance. This supersedes the earlier kickoff choice to omit the video, at the user's explicit request.
+
+Verification for the guided-form/video change: production build and TypeScript passed; all 11 existing tests passed. `scripts/wizard-browser-check.ts` passed with mocked submission responses for stay/grooming branches, back/edit persistence, cat/suite restrictions, holiday windows, file retention, stable retry keys, responsive layouts, video playback/pause and reduced motion. The updated `WORKSPACE_TEST_PRODUCTION=1 npm run test:workspace` passed against the production app with the existing local PGlite/Auth/Storage fixture, including actual wizard intake through staff review. Hosted verification remains blocked. The video overlay was lightened further at the user's request. The local preview remains running on port 3002.
+
 ## December 10 photo refresh
 
 User supplied three Facebook photos in `public/images/Gallery`. Visually inspected all three: the outdoor trio now leads the homepage, the little dogs replace the older boarding photo on the homepage and boarding page, and the Christmas portrait features in a homepage gallery section. All three lead the gallery. Asset provenance is recorded in `docs/sources/asset-manifest.json`; exact Facebook post URLs were not supplied. Home, boarding and gallery image loading/layout verified at 1440px and 390px. Original files are preserved.
