@@ -908,3 +908,35 @@ pre {
 .section form label + label {
   margin-top: 10px;
 }
+
+.gallery-feature {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr;
+  align-items: center;
+  gap: 9%;
+  padding-bottom: 30px;
+}
+.gallery-feature p:not(.eyebrow) {
+  max-width: 420px;
+}
+.gallery-feature-photo {
+  position: relative;
+  display: block;
+  text-decoration: none;
+}
+.gallery-feature-photo img {
+  height: auto;
+  border-radius: 8px;
+}
+.gallery-feature-photo span {
+  display: block;
+  padding-top: 12px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+@media (max-width: 600px) {
+  .gallery-feature {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}

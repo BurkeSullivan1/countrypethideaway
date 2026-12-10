@@ -191,23 +191,21 @@ export default async function Page({
       {slug === "gallery" ? (
         <>
           <p className="lead">
-            Real photos from the legacy Country Pet Hideaway website.
+            Cozy stays, outdoor friends, and a little holiday spirit. A look at
+            life at Country Pet Hideaway.
           </p>
           <div className="gallery">
             {[
-              ["Boarding/Dog/dog13.jpg", "Playtime in the dog exercise yard"],
+              ["Gallery/cute3dogs.jpeg", "A trio of outdoor companions"],
+              ["Gallery/lilpuppies.jpeg", "Little dogs, cozy comforts"],
+              ["Gallery/Cph_chirstmas.jpeg", "Dressed up for the holidays"],
               ["Suites/Suites14.jpg", "The private suites building"],
               [
                 "Boarding/Cat/cat1.png",
                 "A cat exploring the kitty accommodations",
               ],
               ["Pool/Pool1.jpg", "The indoor dog swimming pool"],
-              ["Gallery/General/g1.jpg", "A dog relaxing outside"],
               ["Gallery/Kennel/k1.jpg", "The kennel grounds"],
-              [
-                "Gallery/Waterfall/f1.jpg",
-                "A waterfall feature on the property",
-              ],
               ["Grooming/Grooming12.jpg", "A grooming visitor"],
             ].map(([src, alt]) => (
               <figure key={src}>

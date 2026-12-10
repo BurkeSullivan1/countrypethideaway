@@ -1272,5 +1272,41 @@
     "width": 640,
     "height": 480,
     "visual_review": "not selected; not individually inspected"
+  },
+  {
+    "source_url": "https://www.facebook.com/countrypethideaway/",
+    "local_path": "public/images/Gallery/cute3dogs.jpeg",
+    "source_pages": [],
+    "source_note": "User-supplied Facebook photo; exact post URL and original publication date not supplied.",
+    "added_at": "2026-12-10",
+    "width": 1080,
+    "height": 1095,
+    "bytes": 279165,
+    "visual_review": "Inspected 2026-12-10; selected for homepage and gallery",
+    "review_status": "User requested website placement; owner reuse-rights review remains on launch checklist"
+  },
+  {
+    "source_url": "https://www.facebook.com/countrypethideaway/",
+    "local_path": "public/images/Gallery/lilpuppies.jpeg",
+    "source_pages": [],
+    "source_note": "User-supplied Facebook photo; exact post URL and original publication date not supplied.",
+    "added_at": "2026-12-10",
+    "width": 1080,
+    "height": 803,
+    "bytes": 95663,
+    "visual_review": "Inspected 2026-12-10; selected for homepage and gallery",
+    "review_status": "User requested website placement; owner reuse-rights review remains on launch checklist"
+  },
+  {
+    "source_url": "https://www.facebook.com/countrypethideaway/",
+    "local_path": "public/images/Gallery/Cph_chirstmas.jpeg",
+    "source_pages": [],
+    "source_note": "User-supplied Facebook photo; exact post URL and original publication date not supplied.",
+    "added_at": "2026-12-10",
+    "width": 972,
+    "height": 781,
+    "bytes": 160803,
+    "visual_review": "Inspected 2026-12-10; selected for homepage and gallery",
+    "review_status": "User requested website placement; owner reuse-rights review remains on launch checklist"
   }
 ]

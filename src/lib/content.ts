@@ -9,8 +9,8 @@ export const services = [
     slug: "boarding",
     title: "Room to play. Space to rest.",
     label: "Dog & cat boarding",
-    image: "Boarding/Dog/dog13.jpg",
-    alt: "Two dogs playing together in an outdoor exercise yard",
+    image: "Gallery/lilpuppies.jpeg",
+    alt: "Two little dogs resting together on soft patterned blankets",
     intro:
       "A countryside stay with familiar comforts, daily exercise, and room for your pet to settle in.",
     details: [

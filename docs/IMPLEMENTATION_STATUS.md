@@ -2,6 +2,10 @@
 
 Updated December 10, 2026 (America/New_York). Milestone: staff customer/pet/request/document workspace and hardened intake. **Implementation and local/mock acceptance completed; hosted Supabase acceptance blocked on credentials.** No public deployment, DNS/legacy-site change, live message or campaign enrollment.
 
+## December 10 photo refresh
+
+User supplied three Facebook photos in `public/images/Gallery`. Visually inspected all three: the outdoor trio now leads the homepage, the little dogs replace the older boarding photo on the homepage and boarding page, and the Christmas portrait features in a homepage gallery section. All three lead the gallery. Asset provenance is recorded in `docs/sources/asset-manifest.json`; exact Facebook post URLs were not supplied. Home, boarding and gallery image loading/layout verified at 1440px and 390px. Original files are preserved.
+
 ## December 10 configuration check — hosted milestone blocked
 
 - Rechecked all standard local env files and process-variable presence without printing values. No Supabase credentials or scanner configuration were available. No hosted target was contacted, migrations applied, staff users created, or hosted tests performed.

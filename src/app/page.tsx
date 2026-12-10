@@ -30,8 +30,8 @@ export default function Home() {
         </div>
         <div className="hero-image">
           <img
-            src="/images/Boarding/Dog/dog13.jpg"
-            alt="Two dogs enjoying the outdoor play yard at Country Pet Hideaway"
+            src="/images/Gallery/cute3dogs.jpeg"
+            alt="Three dogs looking up together in the outdoor yard"
             fetchPriority="high"
           />
           <span className="photo-caption">
@@ -112,6 +112,37 @@ export default function Home() {
             Meet the people behind the care
           </Link>
         </div>
+      </section>
+      <section className="section gallery-feature">
+        <div>
+          <p className="eyebrow">LITTLE MOMENTS AT THE HIDEAWAY</p>
+          <h2>
+            Big personalities.
+            <br />
+            Familiar faces.
+          </h2>
+          <p>
+            A cozy afternoon, a new friend, a little holiday spirit. Get a
+            glimpse of the pets who make the Hideaway feel like home.
+          </p>
+          <Link className="text-link" href="/gallery">
+            See more moments in our gallery
+          </Link>
+        </div>
+        <Link
+          href="/gallery"
+          className="gallery-feature-photo"
+          aria-label="Explore the photo gallery"
+        >
+          <img
+            loading="lazy"
+            src="/images/Gallery/Cph_chirstmas.jpeg"
+            alt="Three curly-coated dogs wearing festive hats in front of a Christmas backdrop"
+            width={972}
+            height={781}
+          />
+          <span>All dressed up for the holidays</span>
+        </Link>
       </section>
       <section className="section planning">
         <div>
