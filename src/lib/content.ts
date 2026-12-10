@@ -1,0 +1,82 @@
+export const business = {
+  name: "Country Pet Hideaway",
+  phone: "610-775-2876",
+  email: "RamminRetrievers@comcast.net",
+  address: "748 Vinemont Rd, Reinholds, PA 17569",
+};
+export const services = [
+  {
+    slug: "boarding",
+    title: "Room to play. Space to rest.",
+    label: "Dog & cat boarding",
+    image: "Boarding/Dog/dog13.jpg",
+    alt: "Two dogs playing together in an outdoor exercise yard",
+    intro:
+      "A countryside stay with familiar comforts, daily exercise, and room for your pet to settle in.",
+    details: [
+      "Heated and air-conditioned dog accommodations, with exercise-yard play several times daily included in boarding.",
+      "Cats have their own room with a sunny picture window, scratching posts, and beds. Litter and dishes are provided.",
+      "Bring your pet’s usual food and label any toys, bedding, and blankets. Share feeding directions and medication needs with our team. Medication administration carries an additional charge.",
+    ],
+    price: "From $43 / day for dogs · $25 / day for cats",
+    note: "The boarding page asks for vaccination records one week before arrival.",
+  },
+  {
+    slug: "suites",
+    title: "A little home away from home.",
+    label: "Private dog suites",
+    image: "Suites/Suites14.jpg",
+    alt: "Private suite building and landscaped lawn at Country Pet Hideaway",
+    intro:
+      "A quieter retreat in a separate building, with furnished rooms and space to make themselves at home.",
+    details: [
+      "Private 8 × 8 foot rooms with beds and a television.",
+      "Radiant heat in the tile floors and air conditioning help keep rooms comfortable.",
+      "Suite guests also enjoy the play yards several times a day. Ask the team about sharing arrangements for dogs in the same household.",
+    ],
+    price: "$68 / day · $48 per additional bunkmate",
+    note: "The suites page asks for vaccination records two weeks before arrival. Please call to clarify the published $150 deposit and cancellation terms before requesting a suite.",
+  },
+  {
+    slug: "grooming",
+    title: "A fresh look. A happy companion.",
+    label: "Grooming & bathing",
+    image: "Grooming/Grooming12.jpg",
+    alt: "Dog on a grooming table at the facility",
+    intro:
+      "From a tidy-up to a full groom, tell us what your dog needs and we’ll help plan the right appointment.",
+    details: [
+      "Grooming with Melissa Knecht, with pricing based on size, coat condition, and haircut.",
+      "The legacy site describes hand blow-drying and no heated cage dryers. Long-haired dogs must be blow-dried.",
+      "Bathing, nail care, teeth brushing, and deshedding options are available. Preferred dates are requests; the team will confirm the service and appointment time.",
+    ],
+    price: "Grooms from $55",
+    note: "Drop-off and pickup windows for boarding are not grooming appointment hours.",
+  },
+  {
+    slug: "pool",
+    title: "Make a splash in their stay.",
+    label: "Dog swimming pool",
+    image: "Pool/Pool1.jpg",
+    alt: "Indoor dog swimming pool with access ramp",
+    intro:
+      "Add a little water time to your dog’s visit with our heated, adjustable-current swimming pool.",
+    details: [
+      "Ask about an exercise session during your dog’s stay.",
+      "Tell the team about your dog’s comfort around water and any relevant care needs.",
+      "Pool requests are reviewed by staff. Discuss any injury-related needs with your veterinarian and the team before arranging a session.",
+    ],
+    price: "$25 / session",
+    note: "A requested pool session is subject to staff confirmation.",
+  },
+];
+export const nav = [
+  ["Boarding", "/boarding"],
+  ["Private Suites", "/suites"],
+  ["Grooming", "/grooming"],
+  ["Dog Pool", "/pool"],
+  ["Rates", "/rates"],
+  ["About", "/about"],
+  ["Gallery", "/gallery"],
+  ["Contact", "/contact"],
+];
