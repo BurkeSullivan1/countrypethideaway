@@ -149,13 +149,13 @@ export default async function Page({
                 "Mindy Bohn",
                 "Owner",
                 "sm.jpg",
-                "The legacy site identifies Mindy as a certified veterinary technician with experience in grooming and kennel management.",
+                "Mindy brings 30 years of experience in grooming and boarding, caring for dogs like her own.",
               ],
               [
                 "Randy Bohn",
                 "Owner",
                 "sr.jpg",
-                "Randy cares for the dogs at Country Pet Hideaway alongside Mindy.",
+                "A veteran and retired dog trainer, Randy keeps the property beautifully maintained for a quiet, relaxing atmosphere.",
               ],
               [
                 "Melissa Knecht",
@@ -173,12 +173,11 @@ export default async function Page({
             ))}
           </div>
           <p className="notice">
-            Credentials, team roles, and facility claims await owner review.
-            Experience durations have not been extrapolated from the old site.
+            Mindy and Randy live on the property. Updated staff photos are coming soon.
           </p>
           <h2>Country comforts, considered care.</h2>
           <p>
-            The legacy site describes a 16-acre property, owners living on-site,
+            Mindy and Randy live on-site. The legacy site describes a 16-acre property,
             heated and air-conditioned buildings, ADT smoke detection and
             temperature monitoring, and an automatic backup generator. These
             details require confirmation before launch.
@@ -237,6 +236,9 @@ export default async function Page({
                 <br />
                 <a href={`mailto:${business.email}`}>{business.email}</a>
               </p>
+              <p>Please email vaccination records as a PDF. Ask your vet to email
+                the PDF to you, then forward it to us. Photos of records do not
+                work well.</p>
               <a
                 className="text-link"
                 href="https://www.google.com/maps/search/?api=1&query=748+Vinemont+Rd+Reinholds+PA+17569"
@@ -253,9 +255,8 @@ export default async function Page({
               <h2>Pickup & drop-off</h2>
               <p className="lead">9–10 AM · 7–8 PM</p>
               <p>
-                All times are Eastern (America/New_York). Applicable weekdays
-                still need confirmation. These are not confirmed grooming
-                appointment hours.
+                Daily boarding drop-off and pickup, in Eastern time.
+                Grooming is by appointment.
               </p>
               <Link href="/policies">See holiday exceptions</Link>
             </div>
@@ -282,12 +283,16 @@ export default async function Page({
               "Standard boarding: the boarding page requires records one week before arrival. Private suites: the suites page requires records two weeks before arrival. These policies are kept separate while the owner confirms the deadlines.",
             ],
             [
+              "How should I send vaccination records?",
+              "Please email shot records as a PDF. The best way is to ask your vet to email the PDF to you, then forward it to us. Photos of records do not work well.",
+            ],
+            [
               "What should I pack?",
               "Bring your pet’s usual food and feeding instructions. Label toys, bedding, blankets, and other belongings with your pet’s name. Cat litter and dishes are provided according to the legacy site.",
             ],
             [
               "What are the holiday arrival and departure windows?",
-              "New Year’s Day, Memorial Day, July 4, and Labor Day: 7–8 PM only. New Year’s Eve and Christmas Eve: 9–10 AM only. Easter, Christmas, and Thanksgiving: the facility remains open, but no pickups or drop-offs. Normal published windows are 9–10 AM and 7–8 PM Eastern; applicable weekdays need confirmation. Overnight occupancy is separate from these windows.",
+              "New Year’s Day, Memorial Day, July 4, and Labor Day: 7–8 PM only. New Year’s Eve and Christmas Eve: 9–10 AM only. Easter, Christmas, and Thanksgiving: the facility remains open, but no pickups or drop-offs. Normal daily windows are 9–10 AM and 7–8 PM Eastern. Overnight occupancy is separate from these windows.",
             ],
             [
               "How do payments and cancellations work?",

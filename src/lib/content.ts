@@ -44,7 +44,7 @@ export const services = [
     image: "Grooming/Grooming12.jpg",
     alt: "Dog on a grooming table at the facility",
     intro:
-      "From a tidy-up to a full groom, tell us what your dog needs and we’ll help plan the right appointment.",
+      "Grooming for dogs and cats, by appointment. From a tidy-up to a full groom, tell us what your pet needs.",
     details: [
       "Grooming with Melissa Knecht, with pricing based on size, coat condition, and haircut.",
       "The legacy site describes hand blow-drying and no heated cage dryers. Long-haired dogs must be blow-dried.",
@@ -60,7 +60,7 @@ export const services = [
     image: "Pool/Pool1.jpg",
     alt: "Indoor dog swimming pool with access ramp",
     intro:
-      "Add a little water time to your dog’s visit with our heated, adjustable-current swimming pool.",
+      "Our indoor endless pool offers swimming during your pet’s stay, as well as visits for owners seeking rehabilitation exercise for their pets.",
     details: [
       "Ask about an exercise session during your dog’s stay.",
       "Tell the team about your dog’s comfort around water and any relevant care needs.",

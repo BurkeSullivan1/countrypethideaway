@@ -38,7 +38,7 @@ export default function Home() {
         </span>
         <span>
           <House />
-          Owners living on-site*
+          Owners living on-site
         </span>
         <span>
           <Heart />
@@ -92,13 +92,13 @@ export default function Home() {
             Get to know the Hideaway.
           </h2>
           <p>
-            Randy and Mindy Bohn welcome you to a pet retreat on a 16-acre
-            property. The legacy site describes comfortable, climate-controlled
-            buildings and outdoor play yards used throughout the day.
+            Mindy brings 30 years of grooming and boarding experience. She and
+            Randy, a veteran and retired dog trainer, live right here on the
+            property and care for every dog like their own.
           </p>
           <p>
-            We encourage a tour so you can see where your companion will spend
-            their time. Call us to arrange a visit.
+            Randy keeps the grounds beautifully maintained for a quiet, relaxing
+            atmosphere. Call us to arrange a visit and see the Hideaway.
           </p>
           <Link className="text-link" href="/about">
             Meet the people behind the care
@@ -147,10 +147,6 @@ export default function Home() {
             Every booking begins with a request. Our team will review your pet’s
             needs and confirm availability with you.
           </p>
-          <small>
-            *Facility details and owner on-site status are awaiting owner
-            confirmation.
-          </small>
         </div>
         <div className="planning-list">
           <Link href="/rates">
@@ -163,7 +159,7 @@ export default function Home() {
           </Link>
           <Link href="/contact">
             <h3>Arrival & departure windows</h3>
-            <p>9–10 AM and 7–8 PM, with holiday exceptions.</p>
+            <p>Daily, 9–10 AM and 7–8 PM. Grooming by appointment.</p>
           </Link>
         </div>
       </section>

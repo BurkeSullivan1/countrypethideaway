@@ -1,11 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap");
 :root {
-  --cream: #f8f5ed;
-  --green: #244b3d;
-  --ink: #263c32;
-  --muted: #626c61;
-  --line: #dadfd3;
-  --sand: #e9e7da;
+  --cream: #ffffff;
+  --green: #a52232;
+  --ink: #30272a;
+  --muted: #716368;
+  --line: #eadadd;
+  --sand: #fbeef0;
 }
 * {
   box-sizing: border-box;
@@ -158,7 +158,7 @@ header {
   white-space: nowrap;
 }
 .button:hover {
-  background: #37634e;
+  background: #861b29;
 }
 .compact {
   padding: 12px 19px;
@@ -187,7 +187,7 @@ header {
 }
 h1 em {
   font-weight: 400;
-  color: #627b53;
+  color: #a52232;
 }
 .hero-copy > p:not(.eyebrow) {
   max-width: 440px;
@@ -295,7 +295,7 @@ h1 em {
   grid-template-columns: 1fr 1fr;
   gap: 7%;
   align-items: center;
-  background: #edece1;
+  background: #fff1f3;
 }
 .story > img {
   height: 400px;
@@ -340,7 +340,7 @@ h1 em {
 }
 .closing .eyebrow,
 .closing p {
-  color: #d6dfcd;
+  color: #ffe3e7;
 }
 .closing p {
   font-size: 0.85rem;
@@ -422,7 +422,7 @@ footer > div:not(:first-child) a {
 }
 .notice {
   background: var(--sand);
-  border-left: 3px solid #8b784d;
+  border-left: 3px solid #a52232;
   padding: 20px 25px;
   margin: 30px 0;
   color: var(--ink);
@@ -998,7 +998,7 @@ pre {
   background: #fffefb;
   border: 1px solid #e2e6da;
   border-radius: 20px;
-  box-shadow: 0 16px 55px #244b3d0b;
+  box-shadow: 0 16px 55px #a522320b;
   padding: 36px 42px 28px;
   animation: wizard-forward 0.24s ease-out;
 }
@@ -1292,7 +1292,7 @@ pre {
   min-height: 670px;
   padding: 85px 7% 95px;
   overflow: hidden;
-  background: #244b3d;
+  background: #a52232;
 }
 .hero-video-layer {
   position: absolute;
@@ -1335,7 +1335,7 @@ pre {
   color: #fffdf6;
 }
 .hero-with-video h1 em {
-  color: #d7e5c5;
+  color: #ffe3e7;
 }
 .hero-with-video .eyebrow,
 .hero-with-video .hero-note,
@@ -1346,9 +1346,9 @@ pre {
   max-width: 490px;
 }
 .hero-with-video .button {
-  background: #f8f5ed;
+  background: #ffffff;
   color: var(--green);
-  border-color: #f8f5ed;
+  border-color: #ffffff;
 }
 .hero-with-video .button:hover {
   background: #e2e9d7;

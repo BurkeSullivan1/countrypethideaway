@@ -814,11 +814,13 @@ export default function RequestForm({
                 [
                   "now",
                   "Attach a record now",
-                  "PDF, JPEG, or PNG · up to 5 MB.",
+                  "PDF preferred · up to 5 MB.",
                 ],
               ],
               (v) => setUploadNow(v === "now"),
             )}
+            <p>Please send vaccination records as a PDF. Ask your vet to email
+              the PDF to you, then forward it to us. Photos do not work well.</p>
             {uploadNow && (
               <div className="wizard-upload wizard-reveal">
                 <label>
