@@ -1,9 +1,10 @@
 import Link from "next/link";
+import VisitDetails from "@/components/VisitDetails";
 import { notFound } from "next/navigation";
 import { services, business } from "@/lib/content";
 import { rates } from "@/lib/pricing";
 const titles: Record<string, string> = {
-  rates: "Rates",
+  rates: "Thoughtful care. Clear pricing.",
   about: "About our team",
   gallery: "Life at the Hideaway",
   contact: "Come say hello",
@@ -76,6 +77,7 @@ export default async function Page({
             </Link>
           </aside>
         </section>
+        <VisitDetails slug={slug} />
       </>
     );
   if (!titles[slug]) notFound();
@@ -86,15 +88,33 @@ export default async function Page({
       {slug === "rates" ? (
         <>
           <p className="lead">
-            Plan their visit with the rates published on our legacy website.
+            A cozy stay, a fresh groom, a little extra play. Explore our published rates and find the right fit for your companion.
           </p>
+          <div className="rate-highlights">
+            {[
+              ["BOARDING", "One dog", "A countryside home away from home.", "/boarding", "1000024767.jpg"],
+              ["GROOMING", "Small dog", "A fresh start, from nose to tail.", "/grooming", "1000007654.jpg"],
+              ["POOL", "Swimming session", "Make a little splash in their day.", "/pool", "Pool/Pool1.jpg"],
+            ].map(([label, rateLabel, copy, href, photo]) => {
+              const rate = rates.find(r => r.label === rateLabel)!;
+              return <article className="rate-highlight" key={label}>
+                <img src={`/images/${photo}`} alt="" />
+                <div><p className="eyebrow">{label}</p><p className="rate-amount">{rate.starting && <small>from </small>}${rate.amount}<small> / {rate.unit}</small></p><p>{copy}</p><Link className="text-link" href={href}>Explore {label.toLowerCase()}</Link></div>
+              </article>;
+            })}
+          </div>
+          <nav className="rate-jumps" aria-label="Pricing categories">
+            {[...new Set(rates.map(r => r.category))].map(category => <a key={category} href={`#rate-${category.toLowerCase().replaceAll(" ", "-")}`}>{category}</a>)}
+          </nav>
           <div className="notice">
             These rates await owner confirmation. Boarding rates are published
             as effective March 1, 2026. We do not calculate stay totals until
             billable-day rules are confirmed.
           </div>
-          {[...new Set(rates.map((r) => r.category))].map((category) => (
-            <section key={category} className="rate-group">
+          <div className="rate-menu">
+          {[...new Set(rates.map((r) => r.category))].map((category, index) => (
+            <section key={category} className="rate-group" id={`rate-${category.toLowerCase().replaceAll(" ", "-")}`}>
+              <span className="eyebrow">{String(index + 1).padStart(2, "0")} / THE CARE MENU</span>
               <h2>{category}</h2>
               <table>
                 <caption className="sr-only">
@@ -123,6 +143,8 @@ export default async function Page({
               </table>
             </section>
           ))}
+          </div>
+          <div className="pricing-notes"><h2>A few things to know.</h2>
           <p>
             Grooming prices vary with coat condition and haircut. Long-haired
             dogs must be blow-dried. Regular exercise-yard play is included in
@@ -135,7 +157,8 @@ export default async function Page({
           </p>
           <Link className="text-link" href="/policies">
             Payment & cancellation policies
-          </Link>
+          </Link></div>
+          <VisitDetails />
         </>
       ) : null}
       {slug === "about" ? (
@@ -186,6 +209,7 @@ export default async function Page({
           </Link>
         </>
       ) : null}
+      {slug === "about" ? <VisitDetails /> : null}
       {slug === "gallery" ? (
         <>
           <p className="lead">

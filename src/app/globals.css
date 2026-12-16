@@ -1408,3 +1408,47 @@ pre {
 .about-photo { width: min(100%, 620px); height: auto; border-radius: 12px; margin-top: 24px; }
 .service-card img { object-position: center 35%; }
 .gallery img { object-position: center 35%; }
+
+/* Long-form service stories and the care menu. */
+.editorial-story { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; background: #edf3e7; }
+.editorial-story figure { margin: 0; }
+.editorial-story img { max-height: 560px; object-fit: contain; border-radius: 140px 140px 12px 12px; }
+.editorial-story figcaption { margin-top: 16px; font-size: .85rem; color: var(--muted); }
+.editorial-story h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+.visit-steps { padding: 80px max(5%, calc((100vw - 1200px) / 2)); }
+.page-content .visit-steps { padding: 70px 0 20px; }
+.visit-step-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin: 35px 0; }
+.visit-step-grid article { border-top: 1px solid var(--line); padding-top: 24px; }
+.step-number { display: block; font: italic 2.5rem "Lora", serif; color: #64805a; margin-bottom: 18px; }
+.visit-step-grid h3 { font-size: 1.3rem; }
+.rate-highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 45px 0; }
+.rate-highlight { background: white; border: 1px solid var(--line); border-radius: 100px 100px 12px 12px; overflow: hidden; }
+.rate-highlight > img { height: 235px; object-position: center 35%; }
+.rate-highlight > div { padding: 26px; }
+.rate-amount { font: 2.8rem "Lora", serif; color: var(--green); margin-bottom: 18px; }
+.rate-amount small { font: .85rem "DM Sans", sans-serif; }
+.rate-jumps { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0; }
+.rate-jumps a { padding: 9px 18px; border: 1px solid var(--line); border-radius: 30px; font-size: .85rem; text-decoration: none; background: #e9f1e3; }
+.rate-jumps a:hover { background: var(--green); color: white; }
+.rate-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.rate-menu .rate-group { margin: 0; padding: 30px; border: 1px solid var(--line); border-radius: 12px; background: #fff; scroll-margin-top: 110px; }
+.rate-menu .rate-group:first-child { grid-column: 1 / -1; background: #edf3e7; }
+.rate-menu h2 { margin: 10px 0 20px; }
+.rate-menu td { font-size: .9rem; padding: 16px 6px; }
+.rate-menu td:last-child { text-align: right; font-weight: 600; }
+.pricing-notes { padding: 38px; background: #e9f1e3; border-radius: 12px; margin-top: 40px; }
+.team-grid article { padding: 25px; background: #edf3e7; border-radius: 12px; }
+.gallery figure { padding-bottom: 15px; }
+.gallery img { height: 320px; }
+.gallery figure:nth-child(3n + 2) { padding-top: 30px; }
+@media (max-width: 760px) {
+  .editorial-story, .visit-step-grid, .rate-highlights, .rate-menu { grid-template-columns: 1fr; }
+  .editorial-story { gap: 35px; }
+  .visit-steps { padding: 50px 6%; }
+  .visit-step-grid { gap: 18px; }
+  .rate-highlight { border-radius: 18px; }
+  .rate-highlight > img { height: 270px; }
+  .rate-menu .rate-group, .pricing-notes { padding: 22px; }
+  .rate-menu td { overflow-wrap: anywhere; }
+  .gallery figure:nth-child(3n + 2) { padding-top: 0; }
+}
