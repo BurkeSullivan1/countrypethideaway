@@ -1,4 +1,5 @@
 import Link from "next/link";
+import StayGuide from "@/components/StayGuide";
 import VisitDetails from "@/components/VisitDetails";
 import { notFound } from "next/navigation";
 import { services, business } from "@/lib/content";
@@ -37,7 +38,7 @@ export default async function Page({
   if (service)
     return (
       <>
-        <section className="service-hero section">
+        <section className="service-hero section blended-hero">
           <div>
             <p className="eyebrow">{service.label}</p>
             <h1>{service.title}</h1>
@@ -51,7 +52,7 @@ export default async function Page({
               {slug === "grooming" ? "Request Grooming" : "Request a Stay"}
             </Link>
           </div>
-          <img src={`/images/${service.image}`} alt={service.alt} />
+          <div className="service-photo"><img src={`/images/${service.image}`} alt={service.alt} /><span>COUNTRY PET HIDEAWAY · REINHOLDS, PA</span></div>
         </section>
         <section className="section two-col">
           <div>
@@ -78,6 +79,7 @@ export default async function Page({
           </aside>
         </section>
         <VisitDetails slug={slug} />
+        <StayGuide compact={slug === "grooming" || slug === "pool"} />
       </>
     );
   if (!titles[slug]) notFound();
@@ -288,11 +290,13 @@ export default async function Page({
           </div>
         </>
       ) : null}
+      {slug === "contact" ? <StayGuide /> : null}
       {slug === "policies" ? (
         <>
           <p className="lead">
             A little preparation helps everyone feel at home.
           </p>
+          <StayGuide compact />
           <p className="notice">
             These are published legacy-site policies awaiting owner
             confirmation. Please call about unresolved details before making

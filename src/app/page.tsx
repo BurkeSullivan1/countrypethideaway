@@ -1,4 +1,5 @@
 import Link from "next/link";
+import StayGuide from "@/components/StayGuide";
 import HeroVideo from "@/components/HeroVideo";
 import { services } from "@/lib/content";
 import { Sun, House, Heart } from "lucide-react";
@@ -136,6 +137,7 @@ export default function Home() {
           <span>Fresh air and friendly faces</span>
         </Link>
       </section>
+      <StayGuide compact />
       <section className="section planning">
         <div>
           <p className="eyebrow">BEFORE YOU PACK THEIR BAG</p>
