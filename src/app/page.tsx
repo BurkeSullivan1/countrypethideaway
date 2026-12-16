@@ -81,8 +81,8 @@ export default function Home() {
       <section className="story section">
         <img
           loading="lazy"
-          src="/images/Suites/Suites14.jpg"
-          alt="Landscaped grounds and a boarding building at Country Pet Hideaway"
+          src="/images/1000024770.jpg"
+          alt="A caregiver with a golden retriever at Country Pet Hideaway"
         />
         <div>
           <p className="eyebrow">A PLACE TO FEEL GOOD ABOUT</p>
@@ -114,7 +114,7 @@ export default function Home() {
             Familiar faces.
           </h2>
           <p>
-            A cozy afternoon, a new friend, a little holiday spirit. Get a
+            A cozy afternoon, a new friend, a little outdoor play. Get a
             glimpse of the pets who make the Hideaway feel like home.
           </p>
           <Link className="text-link" href="/gallery">
@@ -128,12 +128,12 @@ export default function Home() {
         >
           <img
             loading="lazy"
-            src="/images/Gallery/Cph_chirstmas.jpeg"
-            alt="Three curly-coated dogs wearing festive hats in front of a Christmas backdrop"
-            width={972}
-            height={781}
+            src="/images/1000024767.jpg"
+            alt="Two dogs spending time outdoors with a caregiver"
+            width={1170}
+            height={1001}
           />
-          <span>All dressed up for the holidays</span>
+          <span>Fresh air and friendly faces</span>
         </Link>
       </section>
       <section className="section planning">

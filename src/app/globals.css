@@ -1,11 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap");
 :root {
-  --cream: #ffffff;
-  --green: #a52232;
-  --ink: #30272a;
-  --muted: #716368;
-  --line: #eadadd;
-  --sand: #fbeef0;
+  --cream: #f7faf4;
+  --green: #315c46;
+  --ink: #263c32;
+  --muted: #626c61;
+  --line: #d8e3d3;
+  --sand: #e9f1e3;
 }
 * {
   box-sizing: border-box;
@@ -158,7 +158,7 @@ header {
   white-space: nowrap;
 }
 .button:hover {
-  background: #861b29;
+  background: #244b3d;
 }
 .compact {
   padding: 12px 19px;
@@ -187,7 +187,7 @@ header {
 }
 h1 em {
   font-weight: 400;
-  color: #a52232;
+  color: #315c46;
 }
 .hero-copy > p:not(.eyebrow) {
   max-width: 440px;
@@ -295,7 +295,7 @@ h1 em {
   grid-template-columns: 1fr 1fr;
   gap: 7%;
   align-items: center;
-  background: #fff1f3;
+  background: #eaf3e3;
 }
 .story > img {
   height: 400px;
@@ -340,7 +340,7 @@ h1 em {
 }
 .closing .eyebrow,
 .closing p {
-  color: #ffe3e7;
+  color: #e1efd7;
 }
 .closing p {
   font-size: 0.85rem;
@@ -422,7 +422,7 @@ footer > div:not(:first-child) a {
 }
 .notice {
   background: var(--sand);
-  border-left: 3px solid #a52232;
+  border-left: 3px solid #315c46;
   padding: 20px 25px;
   margin: 30px 0;
   color: var(--ink);
@@ -998,7 +998,7 @@ pre {
   background: #fffefb;
   border: 1px solid #e2e6da;
   border-radius: 20px;
-  box-shadow: 0 16px 55px #a522320b;
+  box-shadow: 0 16px 55px #315c460b;
   padding: 36px 42px 28px;
   animation: wizard-forward 0.24s ease-out;
 }
@@ -1292,7 +1292,7 @@ pre {
   min-height: 670px;
   padding: 85px 7% 95px;
   overflow: hidden;
-  background: #a52232;
+  background: #315c46;
 }
 .hero-video-layer {
   position: absolute;
@@ -1335,7 +1335,7 @@ pre {
   color: #fffdf6;
 }
 .hero-with-video h1 em {
-  color: #ffe3e7;
+  color: #e1efd7;
 }
 .hero-with-video .eyebrow,
 .hero-with-video .hero-note,
@@ -1401,3 +1401,10 @@ pre {
 .hero-with-video .button {
   text-shadow: none;
 }
+
+/* Keep the new portraits visible without cropping faces on smaller screens. */
+.story > img { height: auto; max-height: 540px; object-fit: contain; }
+.service-hero img { height: auto; max-height: 560px; object-fit: contain; border-radius: 12px; }
+.about-photo { width: min(100%, 620px); height: auto; border-radius: 12px; margin-top: 24px; }
+.service-card img { object-position: center 35%; }
+.gallery img { object-position: center 35%; }

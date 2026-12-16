@@ -9,13 +9,13 @@ Business details supplied by Mindy and confirmed by the project owner:
 - Priority services: boarding and grooming for dogs and cats.
 - Indoor endless pool for visiting pets and owner-arranged pet rehabilitation exercise.
 - Mindy has 30 years of grooming and boarding experience. Randy is a veteran and retired dog trainer. They live on the property and care for dogs like their own. Randy maintains the grounds for a quiet, relaxing atmosphere.
-- Red and white branding; new logo requested.
+- Red and white branding originally requested; project owner superseded this with a lighter green palette. New logo requested.
 - Ask customers to email vaccination records as PDFs: have their veterinarian email the PDF to them, then forward it to the business. Photos of records do not work well.
 - Existing service information and photos should be retained. Exact vaccination requirements, prices, cancellation terms, and holiday exceptions were not specified in this submission.
 
 ## Added photos
 
-These user-supplied originals have been visually reviewed and added to the repository; they are not yet placed on pages. Staff identities need confirmation before attaching names to portraits.
+Four user-supplied photos now appear on the homepage, boarding, grooming, About, and gallery pages. The phone screenshot remains unused pending an original image. Staff identities need confirmation before attaching names to portraits.
 
 - `public/images/1000007314.png`: group beside the business sign with a dog; suitable for About/gallery.
 - `public/images/1000007654.jpg`: two people grooming a large white dog; suitable for grooming.

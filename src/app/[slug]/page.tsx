@@ -143,29 +143,28 @@ export default async function Page({
           <p className="lead">
             Meet the people behind your pet’s countryside retreat.
           </p>
+          <img className="about-photo" src="/images/1000007314.png"
+            alt="A group with a dog beside the Country Pet Hideaway sign"
+            width={806} height={984} />
           <div className="team-grid">
             {[
               [
                 "Mindy Bohn",
                 "Owner",
-                "sm.jpg",
                 "Mindy brings 30 years of experience in grooming and boarding, caring for dogs like her own.",
               ],
               [
                 "Randy Bohn",
                 "Owner",
-                "sr.jpg",
                 "A veteran and retired dog trainer, Randy keeps the property beautifully maintained for a quiet, relaxing atmosphere.",
               ],
               [
                 "Melissa Knecht",
                 "Groomer",
-                "smel.jpg",
                 "Melissa’s legacy-site biography describes grooming experience and pet first aid/CPR certification.",
               ],
-            ].map(([name, role, img, copy]) => (
+            ].map(([name, role, copy]) => (
               <article key={name}>
-                <img src={`/images/Staff/${img}`} alt={name} />
                 <p className="eyebrow">{role}</p>
                 <h2>{name}</h2>
                 <p>{copy}</p>
@@ -173,7 +172,7 @@ export default async function Page({
             ))}
           </div>
           <p className="notice">
-            Mindy and Randy live on the property. Updated staff photos are coming soon.
+            Mindy and Randy live on the property and care for dogs like their own.
           </p>
           <h2>Country comforts, considered care.</h2>
           <p>
@@ -195,7 +194,10 @@ export default async function Page({
           </p>
           <div className="gallery">
             {[
-              ["Gallery/cute3dogs.jpeg", "A trio of outdoor companions"],
+              ["1000024767.jpg", "Fresh air and friendly faces"],
+              ["1000007654.jpg", "A little grooming TLC"],
+              ["1000024770.jpg", "Time together at the Hideaway"],
+              ["1000007314.png", "A visit at the Hideaway sign"],
               ["Gallery/lilpuppies.jpeg", "Little dogs, cozy comforts"],
               ["Gallery/Cph_chirstmas.jpeg", "Dressed up for the holidays"],
               ["Suites/Suites14.jpg", "The private suites building"],
@@ -205,7 +207,6 @@ export default async function Page({
               ],
               ["Pool/Pool1.jpg", "The indoor dog swimming pool"],
               ["Gallery/Kennel/k1.jpg", "The kennel grounds"],
-              ["Grooming/Grooming12.jpg", "A grooming visitor"],
             ].map(([src, alt]) => (
               <figure key={src}>
                 <a href={`/images/${src}`}>

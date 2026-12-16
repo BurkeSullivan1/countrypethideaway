@@ -9,8 +9,8 @@ export const services = [
     slug: "boarding",
     title: "Room to play. Space to rest.",
     label: "Dog & cat boarding",
-    image: "Gallery/lilpuppies.jpeg",
-    alt: "Two little dogs resting together on soft patterned blankets",
+    image: "1000024767.jpg",
+    alt: "Two dogs enjoying time outdoors with a caregiver",
     intro:
       "A countryside stay with familiar comforts, daily exercise, and room for your pet to settle in.",
     details: [
@@ -41,8 +41,8 @@ export const services = [
     slug: "grooming",
     title: "A fresh look. A happy companion.",
     label: "Grooming & bathing",
-    image: "Grooming/Grooming12.jpg",
-    alt: "Dog on a grooming table at the facility",
+    image: "1000007654.jpg",
+    alt: "Two groomers blow-drying a large white dog",
     intro:
       "Grooming for dogs and cats, by appointment. From a tidy-up to a full groom, tell us what your pet needs.",
     details: [
