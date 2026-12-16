@@ -1492,3 +1492,22 @@ pre {
 }
 
 .story > img, .gallery-feature-photo img, .about-photo, .gallery img, .service-card img { border-radius: 0; box-shadow: none; }
+
+/* Animal wordmark and a paw that follows the current page. */
+.animal-mark { width: 72px; height: 60px; flex: 0 0 auto; color: var(--green); }
+.footer-brand { display: flex; align-items: center; gap: 12px; }
+.footer-brand .animal-mark { width: 62px; height: 52px; }
+.desktop-nav { gap: 8px; }
+.desktop-nav .pet-nav-link { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 12px 8px; border-radius: 5px; text-decoration: none; }
+.nav-paw { flex: 0 0 auto; opacity: 0; transform: translateY(4px) rotate(-18deg); transition: opacity .18s ease, transform .18s ease; }
+.pet-nav-link:hover .nav-paw, .pet-nav-link:focus-visible .nav-paw, .pet-nav-link[aria-current="page"] .nav-paw { opacity: 1; transform: translateY(0) rotate(-12deg); }
+.desktop-nav .pet-nav-link:hover, .desktop-nav .pet-nav-link[aria-current="page"] { background: #e7efdf; color: var(--green); text-decoration: none; }
+.pet-nav-link[aria-current="page"] { font-weight: 700; }
+.desktop-nav .pet-nav-link::after { content: ""; position: absolute; bottom: 4px; left: 28px; right: 8px; height: 2px; background: #6c8a58; transform: scaleX(0); transform-origin: left; transition: transform .18s ease; }
+.desktop-nav .pet-nav-link[aria-current="page"]::after { transform: scaleX(1); }
+.mobile-nav nav .pet-nav-link { display: flex; align-items: center; gap: 10px; }
+.mobile-nav .nav-paw { opacity: .4; transform: none; }
+.mobile-nav .pet-nav-link[aria-current="page"] { background: #e7efdf; }
+@media (min-width: 1101px) and (max-width: 1350px) { header { gap: 15px; padding-inline: 3%; } .desktop-nav { gap: 2px; } .desktop-nav .pet-nav-link { padding-inline: 5px; gap: 4px; } .brand small { letter-spacing: .6px; } }
+@media (max-width: 600px) { .brand .animal-mark { width: 48px; height: 42px; } .brand { gap: 7px; } }
+@media (prefers-reduced-motion: reduce) { .nav-paw, .desktop-nav .pet-nav-link::after { transition: none; } }

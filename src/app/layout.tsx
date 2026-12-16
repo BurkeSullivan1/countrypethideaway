@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PawPrint, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { nav, business } from "@/lib/content";
 import "./globals.css";
+import AnimalMark from "@/components/AnimalMark";
+import DesktopNav from "@/components/DesktopNav";
 import MobileNav from "@/components/MobileNav";
 export const metadata: Metadata = {
   title: {
@@ -28,19 +30,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
         <header>
           <Link href="/" className="brand">
-            <PawPrint size={34} />
+            <AnimalMark />
             <span>
               Country Pet <b>Hideaway</b>
               <small>BOARDING · GROOMING · A LITTLE COUNTRY AIR</small>
             </span>
           </Link>
-          <nav aria-label="Main navigation" className="desktop-nav">
-            {nav.slice(0, 6).map(([name, url]) => (
-              <Link key={url} href={url}>
-                {name}
-              </Link>
-            ))}
-          </nav>
+          <DesktopNav />
           <Link className="button compact" href="/request-a-stay">
             Request a Stay
           </Link>
@@ -67,7 +63,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <footer>
           <div>
             <Link href="/" className="footer-brand">
-              Country Pet Hideaway
+              <AnimalMark /> Country Pet Hideaway
             </Link>
             <p>
               748 Vinemont Rd
