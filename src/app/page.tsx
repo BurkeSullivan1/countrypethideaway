@@ -61,7 +61,7 @@ export default function Home() {
         <div className="service-grid">
           {services.map((s) => (
             <Link className="service-card" href={`/${s.slug}`} key={s.slug}>
-              <img loading="lazy" src={`/images/${s.image}`} alt={s.alt} />
+              <img loading="lazy" src={`/images/${s.cardImage}`} alt={s.cardAlt} />
               <div>
                 <h3>{s.label}</h3>
                 <p>

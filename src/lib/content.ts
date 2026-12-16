@@ -9,8 +9,10 @@ export const services = [
     slug: "boarding",
     title: "Room to play. Space to rest.",
     label: "Dog & cat boarding",
-    image: "1000024767.jpg",
-    alt: "Two dogs enjoying time outdoors with a caregiver",
+    image: "Boarding/Dog/dog18.jpg",
+    alt: "Three dogs spending time in the outdoor exercise yard",
+    cardImage: "1000024767.jpg",
+    cardAlt: "Two dogs enjoying time outdoors with a caregiver",
     intro:
       "A countryside stay with familiar comforts, daily exercise, and room for your pet to settle in.",
     details: [
@@ -25,8 +27,10 @@ export const services = [
     slug: "suites",
     title: "A little home away from home.",
     label: "Private dog suites",
-    image: "Suites/Suites14.jpg",
-    alt: "Private suite building and landscaped lawn at Country Pet Hideaway",
+    image: "Suites/Suites15.jpg",
+    alt: "A dog relaxing on a chair with a patterned blanket",
+    cardImage: "Suites/Suites14.jpg",
+    cardAlt: "Private suite building and landscaped lawn",
     intro:
       "A quieter retreat in a separate building, with furnished rooms and space to make themselves at home.",
     details: [
@@ -43,6 +47,8 @@ export const services = [
     label: "Grooming & bathing",
     image: "1000007654.jpg",
     alt: "Two groomers blow-drying a large white dog",
+    cardImage: "Grooming/Grooming13.jpg",
+    cardAlt: "A groomer caring for a black poodle",
     intro:
       "Grooming for dogs and cats, by appointment. From a tidy-up to a full groom, tell us what your pet needs.",
     details: [
@@ -57,8 +63,10 @@ export const services = [
     slug: "pool",
     title: "Make a splash in their stay.",
     label: "Dog swimming pool",
-    image: "Pool/Pool1.jpg",
-    alt: "Indoor dog swimming pool with access ramp",
+    image: "Pool/Pool9.jpg",
+    alt: "The indoor swimming pool",
+    cardImage: "Pool/Pool1.jpg",
+    cardAlt: "Indoor dog swimming pool with access ramp",
     intro:
       "Our indoor endless pool offers swimming during your pet’s stay, as well as visits for owners seeking rehabilitation exercise for their pets.",
     details: [

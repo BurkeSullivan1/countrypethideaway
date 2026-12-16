@@ -38,7 +38,7 @@ export default async function Page({
   if (service)
     return (
       <>
-        <section className="service-hero section blended-hero">
+        <section className="service-hero section">
           <div>
             <p className="eyebrow">{service.label}</p>
             <h1>{service.title}</h1>
@@ -52,7 +52,7 @@ export default async function Page({
               {slug === "grooming" ? "Request Grooming" : "Request a Stay"}
             </Link>
           </div>
-          <div className="service-photo"><img src={`/images/${service.image}`} alt={service.alt} /><span>COUNTRY PET HIDEAWAY · REINHOLDS, PA</span></div>
+          <div className="service-photo"><img src={`/images/${service.image}`} alt={service.alt} /></div>
         </section>
         <section className="section two-col">
           <div>
@@ -94,13 +94,12 @@ export default async function Page({
           </p>
           <div className="rate-highlights">
             {[
-              ["BOARDING", "One dog", "A countryside home away from home.", "/boarding", "1000024767.jpg"],
-              ["GROOMING", "Small dog", "A fresh start, from nose to tail.", "/grooming", "1000007654.jpg"],
-              ["POOL", "Swimming session", "Make a little splash in their day.", "/pool", "Pool/Pool1.jpg"],
-            ].map(([label, rateLabel, copy, href, photo]) => {
+              ["BOARDING", "One dog", "A countryside home away from home.", "/boarding"],
+              ["GROOMING", "Small dog", "A fresh start, from nose to tail.", "/grooming"],
+              ["POOL", "Swimming session", "Make a little splash in their day.", "/pool"],
+            ].map(([label, rateLabel, copy, href]) => {
               const rate = rates.find(r => r.label === rateLabel)!;
               return <article className="rate-highlight" key={label}>
-                <img src={`/images/${photo}`} alt="" />
                 <div><p className="eyebrow">{label}</p><p className="rate-amount">{rate.starting && <small>from </small>}${rate.amount}<small> / {rate.unit}</small></p><p>{copy}</p><Link className="text-link" href={href}>Explore {label.toLowerCase()}</Link></div>
               </article>;
             })}
