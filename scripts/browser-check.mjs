@@ -28,6 +28,14 @@ for (const path of [
   const response = await page.goto(base + path);
   assert.equal(response.status(), 200, path);
   assert.equal(await page.locator("h1").count(), 1, path);
+  // Scroll through the page so lazy-loaded images (e.g. next/image) load.
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 600) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 50));
+    }
+  });
+  await page.waitForLoadState("networkidle");
   assert.equal(
     await page
       .locator("img")

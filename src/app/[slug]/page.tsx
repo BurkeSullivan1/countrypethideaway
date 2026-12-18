@@ -1,8 +1,10 @@
 import Link from "next/link";
 import StayGuide from "@/components/StayGuide";
 import VisitDetails from "@/components/VisitDetails";
+import TeamCard from "@/components/TeamCard";
 import { notFound } from "next/navigation";
 import { services, business } from "@/lib/content";
+import { owners, team } from "@/lib/team";
 import { rates } from "@/lib/pricing";
 const titles: Record<string, string> = {
   rates: "Thoughtful care. Clear pricing.",
@@ -65,8 +67,8 @@ export default async function Page({
             <p className="eyebrow">PLAN AHEAD</p>
             <h3>{service.price}</h3>
             <p>
-              Published legacy-site rates. Current pricing and service details
-              require owner confirmation.
+              Questions about pricing or your pet’s needs? Give us a call and
+              we’ll be glad to help.
             </p>
             <p>{service.note}</p>
             <Link className="text-link" href="/rates">
@@ -108,9 +110,8 @@ export default async function Page({
             {[...new Set(rates.map(r => r.category))].map(category => <a key={category} href={`#rate-${category.toLowerCase().replaceAll(" ", "-")}`}>{category}</a>)}
           </nav>
           <div className="notice">
-            These rates await owner confirmation. Boarding rates are published
-            as effective March 1, 2026. We do not calculate stay totals until
-            billable-day rules are confirmed.
+            Boarding rates are effective March 1, 2026. Call us for the total
+            for your pet’s stay.
           </div>
           <div className="rate-menu">
           {[...new Set(rates.map((r) => r.category))].map((category, index) => (
@@ -119,7 +120,7 @@ export default async function Page({
               <h2>{category}</h2>
               <table>
                 <caption className="sr-only">
-                  {category} legacy published prices
+                  {category} prices
                 </caption>
                 <thead>
                   <tr>
@@ -152,9 +153,9 @@ export default async function Page({
             boarding.
           </p>
           <p>
-            The legacy site lists a 10% active/retired military and police
-            discount. Eligibility, scope, and stacking require confirmation.
-            Rates for three or more dogs in standard boarding are not published.
+            We offer a 10% discount for active and retired military and
+            police. Ask the team for details. For three or more dogs in
+            standard boarding, please call us for rates.
           </p>
           <Link className="text-link" href="/policies">
             Payment & cancellation policies
@@ -170,40 +171,30 @@ export default async function Page({
           <img className="about-photo" src="/images/1000007314.png"
             alt="A group with a dog beside the Country Pet Hideaway sign"
             width={806} height={984} />
-          <div className="team-grid">
-            {[
-              [
-                "Mindy Bohn",
-                "Owner",
-                "Mindy brings 30 years of experience in grooming and boarding, caring for dogs like her own.",
-              ],
-              [
-                "Randy Bohn",
-                "Owner",
-                "A veteran and retired dog trainer, Randy keeps the property beautifully maintained for a quiet, relaxing atmosphere.",
-              ],
-              [
-                "Melissa Knecht",
-                "Groomer",
-                "Melissa’s legacy-site biography describes grooming experience and pet first aid/CPR certification.",
-              ],
-            ].map(([name, role, copy]) => (
-              <article key={name}>
-                <p className="eyebrow">{role}</p>
-                <h2>{name}</h2>
-                <p>{copy}</p>
-              </article>
-            ))}
-          </div>
+          <section className="team-section" aria-labelledby="owners-heading">
+            <h2 id="owners-heading">Meet the owners</h2>
+            <div className="owner-grid">
+              {owners.map((member) => (
+                <TeamCard key={member.name} member={member} featured />
+              ))}
+            </div>
+          </section>
           <p className="notice">
             Mindy and Randy live on the property and care for dogs like their own.
           </p>
+          <section className="team-section" aria-labelledby="team-heading">
+            <h2 id="team-heading">Meet the team</h2>
+            <div className="team-grid">
+              {team.map((member) => (
+                <TeamCard key={member.name} member={member} />
+              ))}
+            </div>
+          </section>
           <h2>Country comforts, considered care.</h2>
           <p>
-            Mindy and Randy live on-site. The legacy site describes a 16-acre property,
-            heated and air-conditioned buildings, ADT smoke detection and
-            temperature monitoring, and an automatic backup generator. These
-            details require confirmation before launch.
+            Mindy and Randy live right here on our 16-acre property. Our
+            buildings are heated and air-conditioned, with ADT smoke detection
+            and temperature monitoring and an automatic backup generator.
           </p>
           <Link className="button" href="/contact">
             Arrange a tour
@@ -241,10 +232,6 @@ export default async function Page({
               </figure>
             ))}
           </div>
-          <p>
-            Photography is archived locally. Photo reuse rights and current
-            facility appearance await owner approval.
-          </p>
         </>
       ) : null}
       {slug === "contact" ? (
@@ -297,18 +284,18 @@ export default async function Page({
           </p>
           <StayGuide compact />
           <p className="notice">
-            These are published legacy-site policies awaiting owner
-            confirmation. Please call about unresolved details before making
-            plans.
+            Have a question that isn’t answered here? Call us at{" "}
+            <a href="tel:6107752876">{business.phone}</a> and we’ll be glad to
+            help.
           </p>
           {[
             [
               "Which vaccinations are required?",
-              "Dogs: Rabies, Distemper-Parvo, and Bordetella (the legacy site recommends nasal Bordetella). Cats: Distemper and Rabies. The legacy site states pets cannot be accepted without the required vaccinations.",
+              "Dogs: Rabies, Distemper-Parvo, and Bordetella (we recommend nasal Bordetella). Cats: Distemper and Rabies. We cannot accept pets without the required vaccinations.",
             ],
             [
               "When should I send vaccination records?",
-              "Standard boarding: the boarding page requires records one week before arrival. Private suites: the suites page requires records two weeks before arrival. These policies are kept separate while the owner confirms the deadlines.",
+              "Standard boarding: please send records one week before arrival. Private suites: please send records two weeks before arrival.",
             ],
             [
               "How should I send vaccination records?",
@@ -316,7 +303,7 @@ export default async function Page({
             ],
             [
               "What should I pack?",
-              "Bring your pet’s usual food and feeding instructions. Label toys, bedding, blankets, and other belongings with your pet’s name. Cat litter and dishes are provided according to the legacy site.",
+              "Bring your pet’s usual food and feeding instructions. Label toys, bedding, blankets, and other belongings with your pet’s name. Cat litter and dishes are provided.",
             ],
             [
               "What are the holiday arrival and departure windows?",
@@ -324,11 +311,11 @@ export default async function Page({
             ],
             [
               "How do payments and cancellations work?",
-              "The legacy site states: credit cards are not accepted; no checks under $150; no refunds for early pickups; 48 hours’ cancellation notice is required to avoid a fee. The fee amount and method of counting billable days need confirmation. No online payments are offered.",
+              "Credit cards are not accepted, and we do not accept checks under $150. There are no refunds for early pickups. Please give 48 hours’ notice to cancel and avoid a cancellation fee. Ask the team about the fee and how billable days are counted. Online payments are not offered.",
             ],
             [
               "What is the private-suite deposit policy?",
-              "The source says: “The condos require a $150 non-refundable deposit with less than 1 week cancellation notice.” This wording is ambiguous. Please contact the team to clarify how deposits and cancellations apply.",
+              "Private suites require a $150 non-refundable deposit with less than one week’s cancellation notice. Please contact the team with any questions about how deposits and cancellations apply to your stay.",
             ],
             [
               "Does a request reserve a space?",
@@ -336,7 +323,7 @@ export default async function Page({
             ],
             [
               "Can my pet receive medication or extra attention?",
-              "The legacy site lists medication administration, extra playtime, and cuddle time for additional unspecified charges. Ask the team to confirm care arrangements and charges. Regular exercise-yard play is included in boarding.",
+              "Yes. Medication administration, extra playtime, and cuddle time are available for an additional charge. Ask the team about care arrangements and charges. Regular exercise-yard play is included in boarding.",
             ],
           ].map(([q, a]) => (
             <details className="faq" key={q}>
@@ -364,15 +351,15 @@ export default async function Page({
             <p>
               When configured, requests are stored in Supabase and vaccination
               files in private storage. Staff access requires authentication and
-              authorization. GHL contact and communication integration is not
-              connected in this local build.
+              authorization. Our contact and messaging integration is not
+              currently connected.
             </p>
             <h2>Your communication preferences</h2>
             <p>
               Request-related email permission is separate from optional
               promotional email and SMS permissions. Promotional choices are
               unchecked by default. Declining promotions does not affect your
-              request. No automated messages are sent by this build.
+              request. We do not currently send automated messages.
             </p>
             <h2>Update your choices</h2>
             <p>
@@ -381,12 +368,6 @@ export default async function Page({
               request a correction, ask about your data, or change communication
               preferences. Automated preference management will be available
               after the communication integration is configured.
-            </p>
-            <h2>Before launch</h2>
-            <p>
-              This privacy draft requires owner review of retention periods,
-              data processors, deletion procedures, and final communication
-              disclosures. Do not submit real customer data during development.
             </p>
           </div>
         </>

@@ -876,8 +876,7 @@ export default function RequestForm({
                 ? hasCats || values.accommodation === "standard"
                   ? "Standard boarding: records one week before arrival."
                   : "Private suites: records two weeks before arrival."
-                : "The team will confirm which records are needed for your grooming visit."}{" "}
-              Published deadlines await owner confirmation.
+                : "The team will confirm which records are needed for your grooming visit."}
             </p>
           </>
         )}

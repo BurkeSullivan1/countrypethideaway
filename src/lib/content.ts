@@ -21,7 +21,7 @@ export const services = [
       "Bring your pet’s usual food and label any toys, bedding, and blankets. Share feeding directions and medication needs with our team. Medication administration carries an additional charge.",
     ],
     price: "From $43 / day for dogs · $25 / day for cats",
-    note: "The boarding page asks for vaccination records one week before arrival.",
+    note: "Please send vaccination records one week before arrival.",
   },
   {
     slug: "suites",
@@ -39,7 +39,7 @@ export const services = [
       "Suite guests also enjoy the play yards several times a day. Ask the team about sharing arrangements for dogs in the same household.",
     ],
     price: "$68 / day · $48 per additional bunkmate",
-    note: "The suites page asks for vaccination records two weeks before arrival. Please call to clarify the published $150 deposit and cancellation terms before requesting a suite.",
+    note: "Please send vaccination records two weeks before arrival, and call us with any questions about the $150 deposit and cancellation terms before requesting a suite.",
   },
   {
     slug: "grooming",
@@ -52,8 +52,8 @@ export const services = [
     intro:
       "Grooming for dogs and cats, by appointment. From a tidy-up to a full groom, tell us what your pet needs.",
     details: [
-      "Grooming with Melissa Knecht, with pricing based on size, coat condition, and haircut.",
-      "The legacy site describes hand blow-drying and no heated cage dryers. Long-haired dogs must be blow-dried.",
+      "Grooming with Mak Knecht, with pricing based on size, coat condition, and haircut.",
+      "We hand blow-dry and do not use heated cage dryers. Long-haired dogs must be blow-dried.",
       "Bathing, nail care, teeth brushing, and deshedding options are available. Preferred dates are requests; the team will confirm the service and appointment time.",
     ],
     price: "Grooms from $55",

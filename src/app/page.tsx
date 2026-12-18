@@ -93,13 +93,15 @@ export default function Home() {
             Get to know the Hideaway.
           </h2>
           <p>
-            Mindy brings 30 years of grooming and boarding experience. She and
-            Randy, a veteran and retired dog trainer, live right here on the
-            property and care for every dog like their own.
+            Mindy brings more than 40 years of kennel management and grooming
+            experience. She and Randy, an 82nd Airborne veteran and retired dog
+            trainer, live right here on the property and care for every dog like
+            their own.
           </p>
           <p>
-            Randy keeps the grounds beautifully maintained for a quiet, relaxing
-            atmosphere. Call us to arrange a visit and see the Hideaway.
+            Randy looks after the grounds and ponds, keeping everything updated
+            and safe for the pets. Call us to arrange a visit and see the
+            Hideaway.
           </p>
           <Link className="text-link" href="/about">
             Meet the people behind the care
@@ -153,7 +155,7 @@ export default function Home() {
         <div className="planning-list">
           <Link href="/rates">
             <h3>Simple, published rates</h3>
-            <p>View legacy-site pricing and ask about your pet’s needs.</p>
+            <p>See our current rates and ask about your pet’s needs.</p>
           </Link>
           <Link href="/policies">
             <h3>Vaccinations & what to bring</h3>

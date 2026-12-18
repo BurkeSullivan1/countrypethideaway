@@ -90,10 +90,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Link href="/dashboard">Staff sign in</Link>
             <a href="https://www.facebook.com/countrypethideaway/">Facebook</a>
           </div>
-          <p className="footer-note">
-            Local review build · Content, rates, policies, and photo reuse await
-            owner approval. Please call to confirm current details.
-          </p>
         </footer>
       </body>
     </html>
