@@ -1,8 +1,22 @@
+// Canonical site origin. Set NEXT_PUBLIC_SITE_URL when the custom domain goes live.
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://countrypethideaway.vercel.app"
+).replace(/\/+$/, "");
 export const business = {
   name: "Country Pet Hideaway",
   phone: "610-775-2876",
+  tel: "tel:+16107752876",
   email: "RamminRetrievers@comcast.net",
   address: "748 Vinemont Rd, Reinholds, PA 17569",
+  street: "748 Vinemont Rd",
+  city: "Reinholds",
+  region: "PA",
+  postalCode: "17569",
+  facebook: "https://www.facebook.com/countrypethideaway/",
+  directions:
+    "https://www.google.com/maps/dir/?api=1&destination=748+Vinemont+Rd,+Reinholds,+PA+17569",
+  mapEmbed:
+    "https://www.google.com/maps?q=748+Vinemont+Rd,+Reinholds,+PA+17569&output=embed",
 };
 export const services = [
   {
@@ -39,7 +53,7 @@ export const services = [
       "Suite guests also enjoy the play yards several times a day. Ask the team about sharing arrangements for dogs in the same household.",
     ],
     price: "$68 / day · $48 per additional bunkmate",
-    note: "Please send vaccination records two weeks before arrival, and call us with any questions about the $150 deposit and cancellation terms before requesting a suite.",
+    note: "Please send vaccination records two weeks before arrival, and call us with any questions about the $150 deposit and cancellation terms before booking a suite.",
   },
   {
     slug: "grooming",
@@ -54,7 +68,7 @@ export const services = [
     details: [
       "Grooming with Mak Knecht, with pricing based on size, coat condition, and haircut.",
       "We hand blow-dry and do not use heated cage dryers. Long-haired dogs must be blow-dried.",
-      "Bathing, nail care, teeth brushing, and deshedding options are available. Preferred dates are requests; the team will confirm the service and appointment time.",
+      "Bathing, nail care, teeth brushing, and deshedding options are available.",
     ],
     price: "Grooms from $55",
     note: "Drop-off and pickup windows for boarding are not grooming appointment hours.",
@@ -72,10 +86,10 @@ export const services = [
     details: [
       "Ask about an exercise session during your dog’s stay.",
       "Tell the team about your dog’s comfort around water and any relevant care needs.",
-      "Pool requests are reviewed by staff. Discuss any injury-related needs with your veterinarian and the team before arranging a session.",
+      "Call us to arrange a session. Discuss any injury-related needs with your veterinarian and our team beforehand.",
     ],
     price: "$25 / session",
-    note: "A requested pool session is subject to staff confirmation.",
+    note: "Pool sessions are arranged by phone.",
   },
 ];
 export const nav = [

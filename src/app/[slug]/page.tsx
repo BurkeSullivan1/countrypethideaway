@@ -3,6 +3,7 @@ import StayGuide from "@/components/StayGuide";
 import VisitDetails from "@/components/VisitDetails";
 import TeamCard from "@/components/TeamCard";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { services, business } from "@/lib/content";
 import { owners, team } from "@/lib/team";
 import { rates } from "@/lib/pricing";
@@ -10,9 +11,30 @@ const titles: Record<string, string> = {
   rates: "Thoughtful care. Clear pricing.",
   about: "About our team",
   gallery: "Life at the Hideaway",
-  contact: "Come say hello",
   policies: "Policies & frequently asked questions",
-  privacy: "Privacy & communication preferences",
+};
+const pageTitles: Record<string, string> = {
+  rates: "Rates",
+  about: "About Our Team",
+  gallery: "Photo Gallery",
+  policies: "Policies & FAQ",
+};
+const descriptions: Record<string, string> = {
+  boarding:
+    "Dog and cat boarding in Reinholds, PA, with heated and air-conditioned accommodations and exercise-yard play several times a day. Call 610-775-2876 to book.",
+  suites:
+    "Private dog suites in a quiet, separate building with beds, a television, radiant floor heat, and air conditioning. Call 610-775-2876 to book.",
+  grooming:
+    "Dog and cat grooming by appointment in Reinholds, PA, with Mak Knecht. Bathing, nail care, teeth brushing, and deshedding. Call to schedule.",
+  pool: "An indoor endless pool for dogs, for a swim during a stay or rehabilitation exercise. Call 610-775-2876 to arrange a session.",
+  rates:
+    "Boarding, private suite, grooming, and dog pool rates at Country Pet Hideaway in Reinholds, PA.",
+  about:
+    "Meet owners Mindy and Randy Bohn and the Country Pet Hideaway team caring for dogs and cats in Reinholds, PA.",
+  gallery:
+    "Photos of the dogs, cats, suites, pool, and grounds at Country Pet Hideaway in Reinholds, PA.",
+  policies:
+    "Vaccination requirements, what to pack, holiday drop-off and pickup hours, and payment and cancellation policies at Country Pet Hideaway.",
 };
 export function generateStaticParams() {
   return [
@@ -24,10 +46,15 @@ export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
-}) {
+}): Promise<Metadata> {
   const { slug } = await params;
+  const title =
+    pageTitles[slug] || services.find((s) => s.slug === slug)?.label;
+  if (!title) return {};
   return {
-    title: titles[slug] || services.find((s) => s.slug === slug)?.label,
+    title,
+    description: descriptions[slug],
+    alternates: { canonical: `/${slug}` },
   };
 }
 export default async function Page({
@@ -45,14 +72,17 @@ export default async function Page({
             <p className="eyebrow">{service.label}</p>
             <h1>{service.title}</h1>
             <p className="lead">{service.intro}</p>
-            <Link
-              className="button"
-              href={
-                slug === "grooming" ? "/request-grooming" : "/request-a-stay"
-              }
-            >
-              {slug === "grooming" ? "Request Grooming" : "Request a Stay"}
-            </Link>
+            {slug === "grooming" ? (
+              <p>Grooming by appointment. Call to schedule.</p>
+            ) : null}
+            <div className="actions">
+              <a className="button" href={business.tel}>
+                {slug === "grooming" ? "Call to Schedule" : "Call to Book"}
+              </a>
+              <Link className="text-link" href="/contact">
+                Contact us
+              </Link>
+            </div>
           </div>
           <div className="service-photo"><img src={`/images/${service.image}`} alt={service.alt} /></div>
         </section>
@@ -92,7 +122,7 @@ export default async function Page({
       {slug === "rates" ? (
         <>
           <p className="lead">
-            A cozy stay, a fresh groom, a little extra play. Explore our published rates and find the right fit for your companion.
+            A cozy stay, a fresh groom, a little extra play. Explore our rates and find the right fit for your companion.
           </p>
           <div className="rate-highlights">
             {[
@@ -125,7 +155,7 @@ export default async function Page({
                 <thead>
                   <tr>
                     <th>Service</th>
-                    <th>Published rate</th>
+                    <th>Rate</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -234,49 +264,6 @@ export default async function Page({
           </div>
         </>
       ) : null}
-      {slug === "contact" ? (
-        <>
-          <p className="lead">
-            Planning a stay, a groom, or a tour? We’d love to hear about your
-            pet.
-          </p>
-          <div className="two-col">
-            <div>
-              <h2>Find us in Reinholds.</h2>
-              <p>{business.address}</p>
-              <p>
-                <a href="tel:6107752876">{business.phone}</a>
-                <br />
-                <a href={`mailto:${business.email}`}>{business.email}</a>
-              </p>
-              <p>Please email vaccination records as a PDF. Ask your vet to email
-                the PDF to you, then forward it to us. Photos of records do not
-                work well.</p>
-              <a
-                className="text-link"
-                href="https://www.google.com/maps/search/?api=1&query=748+Vinemont+Rd+Reinholds+PA+17569"
-              >
-                Open directions
-              </a>
-              <p>
-                <a href="https://www.facebook.com/countrypethideaway/">
-                  Visit our Facebook page
-                </a>
-              </p>
-            </div>
-            <div className="panel">
-              <h2>Pickup & drop-off</h2>
-              <p className="lead">9–10 AM · 7–8 PM</p>
-              <p>
-                Daily boarding drop-off and pickup, in Eastern time.
-                Grooming is by appointment.
-              </p>
-              <Link href="/policies">See holiday exceptions</Link>
-            </div>
-          </div>
-        </>
-      ) : null}
-      {slug === "contact" ? <StayGuide /> : null}
       {slug === "policies" ? (
         <>
           <p className="lead">
@@ -318,58 +305,23 @@ export default async function Page({
               "Private suites require a $150 non-refundable deposit with less than one week’s cancellation notice. Please contact the team with any questions about how deposits and cancellations apply to your stay.",
             ],
             [
-              "Does a request reserve a space?",
-              "No. Every submission starts as Requested. Staff must review availability, accommodation suitability, and care needs before confirming a reservation.",
+              "How do I book?",
+              "Call us at 610-775-2876. We’ll go over your pet’s needs, check availability, and confirm your dates with you. Your reservation is set once we confirm it with you.",
             ],
             [
               "Can my pet receive medication or extra attention?",
               "Yes. Medication administration, extra playtime, and cuddle time are available for an additional charge. Ask the team about care arrangements and charges. Regular exercise-yard play is included in boarding.",
             ],
           ].map(([q, a]) => (
-            <details className="faq" key={q}>
+            <details
+              className="faq"
+              key={q}
+              id={q.includes("holiday") ? "holiday-hours" : undefined}
+            >
               <summary>{q}</summary>
               <p>{a}</p>
             </details>
           ))}
-        </>
-      ) : null}
-      {slug === "privacy" ? (
-        <>
-          <p className="lead">
-            Your pet’s care details and your communication choices deserve
-            thoughtful handling.
-          </p>
-          <div className="prose">
-            <h2>Information in a request</h2>
-            <p>
-              Request forms collect owner and pet details, requested dates, care
-              needs, emergency and veterinarian contacts, and optional
-              vaccination records to help staff review the visit. Only provide
-              information needed for your pet’s care.
-            </p>
-            <h2>Private records</h2>
-            <p>
-              When configured, requests are stored in Supabase and vaccination
-              files in private storage. Staff access requires authentication and
-              authorization. Our contact and messaging integration is not
-              currently connected.
-            </p>
-            <h2>Your communication preferences</h2>
-            <p>
-              Request-related email permission is separate from optional
-              promotional email and SMS permissions. Promotional choices are
-              unchecked by default. Declining promotions does not affect your
-              request. We do not currently send automated messages.
-            </p>
-            <h2>Update your choices</h2>
-            <p>
-              Call <a href="tel:6107752876">610-775-2876</a> or email{" "}
-              <a href={`mailto:${business.email}`}>{business.email}</a> to
-              request a correction, ask about your data, or change communication
-              preferences. Automated preference management will be available
-              after the communication integration is configured.
-            </p>
-          </div>
         </>
       ) : null}
     </section>

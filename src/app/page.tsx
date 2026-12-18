@@ -1,8 +1,9 @@
 import Link from "next/link";
 import StayGuide from "@/components/StayGuide";
 import HeroVideo from "@/components/HeroVideo";
-import { services } from "@/lib/content";
+import { services, business } from "@/lib/content";
 import { Sun, House, Heart } from "lucide-react";
+export const metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   return (
     <>
@@ -20,11 +21,11 @@ export default function Home() {
             boarding and grooming tucked into the countryside of Reinholds, PA.
           </p>
           <div className="actions">
-            <Link className="button" href="/request-a-stay">
-              Request a Stay
-            </Link>
-            <Link className="text-link" href="/request-grooming">
-              Request Grooming
+            <a className="button" href={business.tel}>
+              Call to Book
+            </a>
+            <Link className="text-link" href="/contact">
+              Contact Us
             </Link>
           </div>
           <div className="hero-note">
@@ -148,13 +149,13 @@ export default function Home() {
             <br />A smoother stay.
           </h2>
           <p>
-            Every booking begins with a request. Our team will review your pet’s
+            Every booking begins with a phone call. We’ll go over your pet’s
             needs and confirm availability with you.
           </p>
         </div>
         <div className="planning-list">
           <Link href="/rates">
-            <h3>Simple, published rates</h3>
+            <h3>Simple, clear rates</h3>
             <p>See our current rates and ask about your pet’s needs.</p>
           </Link>
           <Link href="/policies">

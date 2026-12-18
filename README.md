@@ -1,6 +1,6 @@
 # Country Pet Hideaway
 
-Local-only website and Phase 2 staff/intake workspace for Noble Systems. Nothing has been deployed or sent to customers.
+Marketing website for Country Pet Hideaway, a boarding, grooming, and dog pool business in Reinholds, PA. The site is fully static: customers book by phone or email, and there are no online forms, accounts, or databases.
 
 ## Run
 
@@ -11,28 +11,37 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. Public pages work without credentials. Requests return a truthful 503 setup state until a dedicated Supabase development project is connected.
+Open http://localhost:3000.
+
+## Configuration
+
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin used for canonical links, Open Graph, the sitemap, robots.txt, and JSON-LD | `https://countrypethideaway.vercel.app` |
+
+Set it in Vercel under Project Settings → Environment Variables (Production), then redeploy. It is read at build time.
+
+## Checks
 
 ```sh
-npm test
 npm run typecheck
+npm test               # unit tests: redirects, sitemap, robots, JSON-LD, contact data
 npm run build
-npm run test:workspace # actual app/browser + local SQL; mocked Auth/Storage
+npx next start -p 3002 # then, in another terminal:
+npm run test:browser   # every page at 390/768/1024/1440px, contact page, redirects
 ```
 
-See [implementation status](docs/IMPLEMENTATION_STATUS.md), [owner review](docs/OWNER_CONFIRMATION.md), and [backend setup](docs/BACKEND_SETUP.md).
+Set `SCREENSHOT_DIR=/some/folder` when running `test:browser` to save full-page screenshots.
 
 ## Structure
 
-- `src/app`: public pages, staff dashboard, protected API routes
-- `src/lib/pricing.ts`: all published prices with units, effective dates, source paths, and pending approval
-- `src/lib/validation.ts`: input and published holiday-window rules
-- `src/lib/intake-safety.ts`: streamed limits, scanner interface, CAPTCHA and structured logs
-- `scripts/backend-maintenance.ts`: safe orphan cleanup, scan queue and retention reports
-- `src/lib/campaigns.ts`: seven draft templates; no sending capability
-- `supabase/migrations`: private schema, RLS, transactional intake, constrained staff-review RPC
-- `docs/sources`: raw HTML/JS/CSS, text extraction, retrieval dates, asset provenance
-- `public/images`: locally archived legacy originals (owner reuse approval pending)
-- `tests`: validation, embedded PostgreSQL/RLS, duplicate submission, rollback, and promotion suppression checks
+- `src/app`: pages, `contact/`, `sitemap.ts`, `robots.ts`, icons
+- `src/lib/content.ts`: business details, services, navigation, site URL
+- `src/lib/team.ts`: owners and team; photos live in `public/images/Staff/`
+- `src/lib/pricing.ts`: rates with units and effective dates
+- `src/lib/structured-data.ts`: LocalBusiness JSON-LD
+- `next.config.ts`: redirects from the legacy site and retired form, staff, and privacy routes
+- `docs/sources`: archive of the legacy site
+- `supabase/migrations`: retained for reference from the retired request system; not used by the site
 
-Uses Next.js App Router, TypeScript, Supabase, and custom accessible CSS. Tailwind/shadcn were not necessary for the small bespoke component set. Fonts use a Google Fonts stylesheet with local system fallbacks; approve that external request in the privacy review or self-host before launch.
+Uses Next.js App Router, TypeScript, and custom CSS. Fonts load from Google Fonts with local system fallbacks.
