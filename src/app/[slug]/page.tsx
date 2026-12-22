@@ -302,7 +302,7 @@ export default async function Page({
             ],
             [
               "When should I send vaccination records?",
-              "Standard boarding: please send records one week before arrival. Private suites: please send records two weeks before arrival.",
+              "Standard boarding: please send records at least one week before arrival. Earlier is better, so there’s still time to get anything that’s missing. Private suites: please send records two weeks before arrival.",
             ],
             [
               "How should I send vaccination records?",

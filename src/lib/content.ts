@@ -35,7 +35,7 @@ export const services = [
       "Bring your pet’s usual food and label any toys, bedding, and blankets. Share feeding directions and medication needs with our team. Medication administration carries an additional charge.",
     ],
     price: "From $43 / day for dogs · $25 / day for cats",
-    note: "Please send vaccination records one week before arrival.",
+    note: "Please send vaccination records at least one week before arrival. Earlier is better.",
   },
   {
     slug: "suites",
