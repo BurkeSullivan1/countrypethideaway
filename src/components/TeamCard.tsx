@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
-import { HeartPulse } from "lucide-react";
+import { Award, HeartPulse } from "lucide-react";
 import type { TeamMember } from "@/lib/team";
 
 const photoDir = path.join(process.cwd(), "public", "images", "Staff");
@@ -62,6 +62,12 @@ export default function TeamCard({
             Pet First Aid &amp; CPR Certified
           </p>
         ) : null}
+        {member.qualifications?.map((qualification) => (
+          <p className="team-badge" key={qualification}>
+            <Award size={15} aria-hidden="true" />
+            {qualification}
+          </p>
+        ))}
       </div>
     </article>
   );

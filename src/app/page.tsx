@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import StayGuide from "@/components/StayGuide";
 import HeroVideo from "@/components/HeroVideo";
 import { services, business } from "@/lib/content";
@@ -130,14 +131,15 @@ export default function Home() {
           className="gallery-feature-photo"
           aria-label="Explore the photo gallery"
         >
-          <img
+          <Image
+            src="/images/Gallery/Dogs/two-hounds-sharing-a-bed.jpg"
+            alt="A brindle hound and a white hound curled up together on a large dog bed"
+            width={2000}
+            height={1924}
             loading="lazy"
-            src="/images/1000024767.jpg"
-            alt="Two dogs spending time outdoors with a caregiver"
-            width={1170}
-            height={1001}
+            sizes="(min-width: 1280px) 620px, (min-width: 601px) 50vw, 90vw"
           />
-          <span>Fresh air and friendly faces</span>
+          <span>Bedtime for two</span>
         </Link>
       </section>
       <StayGuide compact />

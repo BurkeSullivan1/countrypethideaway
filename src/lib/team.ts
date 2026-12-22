@@ -1,5 +1,5 @@
 // Team photos live in public/images/Staff/. A card shows its photo only when
-// that file exists; otherwise it shows initials on the brand green. To add a
+// that file exists; otherwise it shows initials on the brand red. To add a
 // photo later, drop the file in with the name below (e.g. barbie.jpg) and,
 // ideally, give it a descriptive `alt`.
 export type TeamMember = {
@@ -13,6 +13,8 @@ export type TeamMember = {
   since?: string;
   bio?: string;
   cprCertified?: boolean;
+  /** Further qualifications, each shown as a badge after the CPR badge. */
+  qualifications?: string[];
 };
 
 export const owners: TeamMember[] = [
@@ -39,11 +41,12 @@ export const team: TeamMember[] = [
   {
     name: "Mak Knecht",
     role: "Groomer",
-    photo: "smel.jpg",
-    alt: "Mak Knecht smiling in a red Country Pet Hideaway shirt",
-    focus: "center 30%",
+    photo: "mak-knecht-2026.jpg",
+    alt: "Mak Knecht in a grooming apron with two spaniels on the grooming table",
+    focus: "center top",
     bio: "Mak has been a groomer for more than 25 years.",
     cprCertified: true,
+    qualifications: ["National Dog Grooming Association member"],
   },
   {
     name: "Dee",
@@ -59,6 +62,8 @@ export const team: TeamMember[] = [
     name: "Barbie",
     role: "Facebook Page Manager",
     photo: "barbie.jpg",
+    alt: "Barbie smiling beside a yellow Labrador",
+    focus: "center 35%",
     since: "2022",
     bio: "Barbie joined us in 2022 as a kennel technician and now runs our Facebook page.",
     cprCertified: true,
@@ -74,9 +79,9 @@ export const team: TeamMember[] = [
   {
     name: "Izzy",
     role: "Kennel Technician",
-    photo: "izzy.jpg",
-    alt: "Izzy with a yellow Labrador",
-    focus: "center 15%",
+    photo: "izzy-2026.jpg",
+    alt: "Izzy smiling and holding a red blanket",
+    focus: "center 30%",
     since: "2023",
   },
   {

@@ -4,22 +4,28 @@ type Rate = {
   amount: number | null;
   unit: string;
   starting: boolean;
+  /** Shown as "+ $X": charged on top of another rate, not a total. */
+  additional: boolean;
+  note?: string;
   effectiveDate: string | null;
   approval: "pending";
   source: string;
 };
+type RateExtras = { additional?: boolean; note?: string };
 const group = (
   category: string,
   source: string,
-  rows: [string, number | null, string, boolean?][],
+  rows: [string, number | null, string, boolean?, RateExtras?][],
   effectiveDate: string | null = null,
 ): Rate[] =>
-  rows.map(([label, amount, unit, starting = false]) => ({
+  rows.map(([label, amount, unit, starting = false, extras = {}]) => ({
     category,
     label,
     amount,
     unit,
     starting,
+    additional: extras.additional ?? false,
+    note: extras.note,
     effectiveDate,
     approval: "pending",
     source,
@@ -30,9 +36,27 @@ export const rates: Rate[] = [
     "Pet-Boarding/index.html",
     [
       ["One dog", 43, "day"],
-      ["Second dog sharing (two dogs total)", 35, "day"],
+      [
+        "Second dog, sharing",
+        35,
+        "day",
+        false,
+        {
+          additional: true,
+          note: "Added to the first dog’s $43. Two dogs = $78 / day.",
+        },
+      ],
       ["One cat", 25, "day"],
-      ["Second cat sharing (two cats total)", 20, "day"],
+      [
+        "Second cat, sharing",
+        20,
+        "day",
+        false,
+        {
+          additional: true,
+          note: "Added to the first cat’s $25. Two cats = $45 / day.",
+        },
+      ],
       ["Private dog condo — one dog", 68, "day"],
       ["Each additional condo bunkmate", 48, "day"],
     ],

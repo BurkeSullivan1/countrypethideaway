@@ -6,6 +6,10 @@ import robots from "../src/app/robots";
 import { business, nav, siteUrl } from "../src/lib/content";
 import { localBusiness, jsonLd } from "../src/lib/structured-data";
 import { owners, team } from "../src/lib/team";
+import { rates } from "../src/lib/pricing";
+import { gallery } from "../src/lib/gallery";
+import fs from "node:fs";
+import path from "node:path";
 
 test("retired form, staff, and privacy routes redirect permanently to /contact", async () => {
   const redirects = await config.redirects!();
@@ -123,4 +127,44 @@ test("team tenure is shown as a start year, never a computed count", () => {
   for (const m of [...owners, ...team]) {
     if (m.since) assert.match(m.since, /^(early |late )?\d{4}$/);
   }
+});
+
+test("second-pet boarding rates are add-ons whose notes match the prices", () => {
+  const rate = (label: string) => rates.find((r) => r.label === label)!;
+  for (const [first, second, pet] of [
+    ["One dog", "Second dog, sharing", "dog"],
+    ["One cat", "Second cat, sharing", "cat"],
+  ] as const) {
+    const a = rate(first);
+    const b = rate(second);
+    assert.equal(b.additional, true);
+    assert.equal(
+      b.note,
+      `Added to the first ${pet}’s $${a.amount}. Two ${pet}s = $${a.amount! + b.amount!} / day.`,
+    );
+  }
+  assert.ok(!rates.some((r) => /total\)/.test(r.label)));
+});
+
+test("every team and gallery photo exists, with alt text", () => {
+  for (const m of [...owners, ...team]) {
+    assert.ok(
+      fs.existsSync(path.join("public/images/Staff", m.photo)),
+      `missing ${m.photo}`,
+    );
+    assert.ok(m.alt?.startsWith(m.name.split(" ")[0]), `alt for ${m.name}`);
+  }
+  const srcs = gallery.flatMap((s) => s.photos.map((p) => p.src));
+  assert.equal(new Set(srcs).size, srcs.length, "duplicate gallery photo");
+  for (const section of gallery)
+    for (const photo of section.photos) {
+      assert.ok(fs.existsSync(path.join("public/images", photo.src)), photo.src);
+      assert.ok(photo.alt.length > 15 && photo.caption.length > 0, photo.src);
+    }
+});
+
+test("Gallery is in the main navigation", () => {
+  assert.ok(
+    nav.some(([name, href]) => name === "Gallery" && href === "/gallery"),
+  );
 });

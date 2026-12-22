@@ -46,6 +46,41 @@ page.on("response", (r) => {
 });
 if (shots) await fs.mkdir(shots, { recursive: true });
 
+// Any green left over from the old palette, in computed styles (photos excluded).
+function findGreens() {
+  const props = [
+    "color", "backgroundColor", "backgroundImage", "borderTopColor",
+    "borderRightColor", "borderBottomColor", "borderLeftColor", "outlineColor",
+    "textDecorationColor", "fill", "stroke", "boxShadow", "textShadow",
+  ];
+  const isGreen = ([r, g, b, a = 1]) => {
+    if (a === 0) return false;
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    if (max - min < 12) return false; // greys and near-whites
+    let h;
+    if (max === r) h = ((g - b) / (max - min)) % 6;
+    else if (max === g) h = (b - r) / (max - min) + 2;
+    else h = (r - g) / (max - min) + 4;
+    h = (h * 60 + 360) % 360;
+    return h >= 70 && h <= 170;
+  };
+  const hits = [];
+  for (const el of [document.body, ...document.body.querySelectorAll("*")]) {
+    for (const pseudo of [null, "::before", "::after"]) {
+      const cs = getComputedStyle(el, pseudo);
+      if (pseudo && cs.content === "none") continue;
+      for (const prop of props)
+        for (const m of String(cs[prop]).matchAll(/rgba?\(([^)]+)\)/g)) {
+          const c = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+          if (isGreen(c))
+            hits.push(`${el.tagName.toLowerCase()}.${el.className?.baseVal ?? el.className}${pseudo ?? ""} ${prop} ${m[0]}`);
+        }
+    }
+  }
+  return [...new Set(hits)].slice(0, 5);
+}
+
 async function scrollThrough() {
   await page.evaluate(async () => {
     for (let y = 0; y < document.body.scrollHeight; y += 600) {
@@ -118,6 +153,11 @@ for (const width of widths) {
       () => document.documentElement.scrollWidth - innerWidth,
     );
     assert.equal(overflow, 0, `overflow ${path} at ${width}px`);
+    assert.deepEqual(
+      await page.evaluate(findGreens),
+      [],
+      `green on ${path} at ${width}px`,
+    );
     if (shots)
       await page.screenshot({
         path: `${shots}/${path === "/" ? "home" : path.slice(1)}-${width}.png`,
@@ -126,7 +166,43 @@ for (const width of widths) {
   }
 }
 
-// Header call button: number on desktop, short label on mobile; Contact in the main nav.
+// Header fits on one row with every nav label on one line, 320–1920px.
+await page.goto(base);
+for (let width = 320; width <= 1920; width += 10) {
+  await page.setViewportSize({ width, height: 900 });
+  const issues = await page.evaluate(() => {
+    const out = [];
+    const header = document.querySelector("header");
+    const kids = [...header.children].filter(
+      (el) => getComputedStyle(el).display !== "none",
+    );
+    for (const el of kids) {
+      const b = el.getBoundingClientRect();
+      if (b.left < -0.5 || b.right > innerWidth + 0.5)
+        out.push(`${el.className} outside viewport`);
+    }
+    for (let i = 0; i < kids.length - 1; i++) {
+      const a = kids[i].getBoundingClientRect();
+      const b = kids[i + 1].getBoundingClientRect();
+      if (a.right > b.left + 0.5) out.push(`${kids[i].className} overlaps`);
+    }
+    const nav = document.querySelector(".desktop-nav");
+    if (getComputedStyle(nav).display !== "none") {
+      const links = [...nav.querySelectorAll("a")];
+      if (new Set(links.map((a) => Math.round(a.getBoundingClientRect().top))).size > 1)
+        out.push("nav wraps");
+      for (const a of links)
+        if (a.querySelector("span").getClientRects().length > 1)
+          out.push(`label wraps: ${a.innerText}`);
+    }
+    if (header.querySelector(".header-call").getBoundingClientRect().height > 60)
+      out.push("call button wraps");
+    return out;
+  });
+  assert.deepEqual(issues, [], `header at ${width}px`);
+}
+
+// Header call button: number on desktop, short label on mobile; Contact and Gallery in the main nav.
 await page.setViewportSize({ width: 1440, height: 900 });
 await page.goto(base);
 const call = page.locator("header .header-call");
@@ -138,6 +214,13 @@ assert.equal(
     .getByRole("link", { name: "Contact" })
     .count(),
   1,
+);
+assert.equal(
+  await page
+    .getByRole("navigation", { name: "Main navigation" })
+    .getByRole("link", { name: "Gallery" })
+    .getAttribute("href"),
+  "/gallery",
 );
 assert.equal(
   await page
@@ -225,6 +308,56 @@ assert.equal(
 await page.goto(base + "/policies#holiday-hours");
 assert.equal(await page.locator("#holiday-hours").count(), 1);
 
+// Rates: second pets are shown as add-ons with the two-pet total.
+await page.setViewportSize({ width: 1440, height: 900 });
+await page.goto(base + "/rates");
+const rateText = (await page.locator(".rate-menu").innerText()).replace(/\u00a0/g, " ");
+for (const text of [
+  "Second dog, sharing",
+  "+ $35 / day",
+  "Added to the first dog’s $43. Two dogs = $78 / day.",
+  "Second cat, sharing",
+  "+ $20 / day",
+  "Added to the first cat’s $25. Two cats = $45 / day.",
+])
+  assert.ok(rateText.includes(text), `rates: ${text}`);
+assert.doesNotMatch(rateText, /two dogs total|two cats total/);
+
+// Staff: every card has a photo; Barbie, Izzy and Mak use their new photos.
+await page.goto(base + "/about");
+assert.equal(await page.locator(".team-initials").count(), 0, "no placeholders");
+const staffPhoto = (name) =>
+  page.locator(".team-card", { has: page.locator("h3", { hasText: name }) }).locator("img");
+assert.match(await staffPhoto("Barbie").getAttribute("src"), /barbie\.jpg/);
+assert.match(await staffPhoto("Barbie").getAttribute("alt"), /^Barbie /);
+assert.match(await staffPhoto("Izzy").getAttribute("src"), /izzy-2026\.jpg/);
+assert.equal(
+  await staffPhoto("Izzy").getAttribute("alt"),
+  "Izzy smiling and holding a red blanket",
+);
+assert.match(await staffPhoto("Mak Knecht").getAttribute("src"), /mak-knecht-2026\.jpg/);
+const makCard = await page
+  .locator(".team-card", { has: page.locator("h3", { hasText: "Mak Knecht" }) })
+  .innerText();
+assert.ok(makCard.includes("Pet First Aid & CPR Certified"), "Mak CPR");
+assert.ok(makCard.includes("National Dog Grooming Association member"), "Mak NDGAA");
+
+// Gallery: four sections, optimized lazy images with alt text and captions.
+await page.goto(base + "/gallery");
+assert.deepEqual(
+  await page.locator(".gallery-section h2").allInnerTexts(),
+  ["Dogs", "Cats", "Grooming", "The Property"],
+);
+const galleryImages = await page.locator(".gallery img").evaluateAll((imgs) =>
+  imgs.map((i) => ({ alt: i.alt, lazy: i.loading === "lazy", srcset: !!i.srcset })),
+);
+assert.equal(galleryImages.length, 24);
+assert.ok(
+  galleryImages.every((i) => i.alt.length > 15 && i.lazy && i.srcset),
+  "gallery images",
+);
+assert.equal(await page.locator(".gallery figcaption").count(), 24);
+
 // Redirects: legacy site pages and retired routes.
 for (const old of [
   "index.html",
@@ -269,9 +402,12 @@ for (const path of pages)
   );
 for (const icon of ["/favicon.ico", "/icon.svg", "/apple-icon.png"])
   assert.equal((await page.request.get(base + icon)).status(), 200, icon);
+const iconSvg = await (await page.request.get(base + "/icon.svg")).text();
+assert.match(iconSvg, /#a32024/);
+assert.doesNotMatch(iconSvg, /#315c46|#8aa477|#e6efdc|#f7faf4/);
 
 assert.deepEqual(errors, []);
 await browser.close();
 console.log(
-  `PASS: ${pages.length} pages (titles, descriptions, no forms or retired links, images), no sideways scroll at ${widths.join("/")}px, header/hero calls, mobile menu, contact page and map, ${8 + retired.length + 2} redirects, retired APIs 404, robots/sitemap/icons.`,
+  `PASS: ${pages.length} pages (titles, descriptions, no forms or retired links, images), no sideways scroll or green at ${widths.join("/")}px, header fits 320–1920px, header/hero calls, rates, staff photos, gallery sections, mobile menu, contact page and map, ${8 + retired.length + 2} redirects, retired APIs 404, robots/sitemap/icons.`,
 );

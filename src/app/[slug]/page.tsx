@@ -7,6 +7,8 @@ import type { Metadata } from "next";
 import { services, business } from "@/lib/content";
 import { owners, team } from "@/lib/team";
 import { rates } from "@/lib/pricing";
+import { gallery } from "@/lib/gallery";
+import Image from "next/image";
 const titles: Record<string, string> = {
   rates: "Thoughtful care. Clear pricing.",
   about: "About our team",
@@ -163,11 +165,16 @@ export default async function Page({
                     .filter((r) => r.category === category)
                     .map((r) => (
                       <tr key={r.label}>
-                        <td>{r.label}</td>
+                        <td>
+                          {r.label}
+                          {r.note ? (
+                            <span className="rate-note">{r.note}</span>
+                          ) : null}
+                        </td>
                         <td>
                           {r.amount === null
                             ? "Ask the team"
-                            : `$${r.amount}${r.starting ? " and up" : ""} / ${r.unit}`}
+                            : `${r.additional ? "+\u00a0" : ""}$${r.amount}${r.starting ? " and up" : ""} / ${r.unit}`}
                         </td>
                       </tr>
                     ))}
@@ -238,30 +245,43 @@ export default async function Page({
             Cozy stays, outdoor friends, and a little holiday spirit. A look at
             life at Country Pet Hideaway.
           </p>
-          <div className="gallery">
-            {[
-              ["1000024767.jpg", "Fresh air and friendly faces"],
-              ["1000007654.jpg", "A little grooming TLC"],
-              ["1000024770.jpg", "Time together at the Hideaway"],
-              ["1000007314.png", "A visit at the Hideaway sign"],
-              ["Gallery/lilpuppies.jpeg", "Little dogs, cozy comforts"],
-              ["Gallery/Cph_chirstmas.jpeg", "Dressed up for the holidays"],
-              ["Suites/Suites14.jpg", "The private suites building"],
-              [
-                "Boarding/Cat/cat1.png",
-                "A cat exploring the kitty accommodations",
-              ],
-              ["Pool/Pool1.jpg", "The indoor dog swimming pool"],
-              ["Gallery/Kennel/k1.jpg", "The kennel grounds"],
-            ].map(([src, alt]) => (
-              <figure key={src}>
-                <a href={`/images/${src}`}>
-                  <img loading="lazy" src={`/images/${src}`} alt={alt} />
-                </a>
-                <figcaption>{alt}</figcaption>
-              </figure>
+          <nav className="rate-jumps gallery-jumps" aria-label="Gallery sections">
+            {gallery.map((section) => (
+              <a key={section.id} href={`#gallery-${section.id}`}>
+                {section.title}
+              </a>
             ))}
-          </div>
+          </nav>
+          {gallery.map((section) => (
+            <section
+              key={section.id}
+              id={`gallery-${section.id}`}
+              className="gallery-section"
+              aria-labelledby={`gallery-${section.id}-heading`}
+            >
+              <h2 id={`gallery-${section.id}-heading`}>{section.title}</h2>
+              <div className="gallery">
+                {section.photos.map((photo) => (
+                  <figure key={photo.src}>
+                    <a className="gallery-photo" href={`/images/${photo.src}`}>
+                      <Image
+                        src={`/images/${photo.src}`}
+                        alt={photo.alt}
+                        fill
+                        loading="lazy"
+                        sizes="(min-width: 1280px) 384px, (min-width: 901px) 30vw, 46vw"
+                        style={{
+                          objectFit: "cover",
+                          objectPosition: photo.focus ?? "center 35%",
+                        }}
+                      />
+                    </a>
+                    <figcaption>{photo.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          ))}
         </>
       ) : null}
       {slug === "policies" ? (
